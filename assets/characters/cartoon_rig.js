@@ -387,6 +387,7 @@ window.VB = window.VB || {};
     if (opts.backpack !== undefined) a.backpack = opts.backpack;
     if (opts.megaphone !== undefined) a.megaphone = opts.megaphone;
     if (opts.item_in_hand !== undefined) a.item_in_hand = opts.item_in_hand;
+    if (opts.headphones !== undefined) a.headphones = opts.headphones;
     return a;
   }
 
@@ -899,30 +900,36 @@ window.VB = window.VB || {};
       const legCyc = st.legSwing !== 0 ? st.legSwing : (goldenShoes ? Math.sin(t * 18) * 18 : 0);
       VB.celBox(ctx, -64 + legCyc * 0.25, 155 + legCyc * 0.4 + st.legLiftL, 56, 95, 18, "#2460B8", 6, 0.25);
       VB.celBox(ctx, 8 - legCyc * 0.25, 155 - legCyc * 0.4 + st.legLiftR, 56, 95, 18, "#2460B8", 6, 0.25);
-      VB.celBox(ctx, -74 + legCyc * 0.35, 228 + legCyc * 0.4 + st.legLiftL, 68, 36, 16, shoeColor, 6, 0.2);
-      VB.celBox(ctx, 6 - legCyc * 0.35, 228 - legCyc * 0.4 + st.legLiftR, 68, 36, 16, shoeColor, 6, 0.2);
+      // Tênis com sola branca e detalhe lateral
+      VB.celBox(ctx, -74 + legCyc * 0.35, 226 + legCyc * 0.4 + st.legLiftL, 68, 36, 16, shoeColor, 6, 0.2);
+      VB.celBox(ctx, -72 + legCyc * 0.35, 250 + legCyc * 0.4 + st.legLiftL, 64, 12, 6, "#F8FAFC", 3.5, 0);
+      VB.celBox(ctx, 6 - legCyc * 0.35, 226 - legCyc * 0.4 + st.legLiftR, 68, 36, 16, shoeColor, 6, 0.2);
+      VB.celBox(ctx, 8 - legCyc * 0.35, 250 - legCyc * 0.4 + st.legLiftR, 64, 12, 6, "#F8FAFC", 3.5, 0);
       if (goldenShoes && !st.isCloseup) {
         drawLightningBolt(ctx, -92, 236 + Math.sin(t * 16) * 6, 0.52);
         drawLightningBolt(ctx, 92, 236 - Math.sin(t * 16) * 6, 0.52);
       }
     }
 
-    // Braços articulados pelo estado físico
+    // Braços articulados pelo estado físico + punho do moletom
     [-1, 1].forEach((dir) => {
       ctx.save();
       ctx.translate(dir * 86, 26);
       ctx.rotate(dir === -1 ? st.armRotL : st.armRotR);
       VB.celBox(ctx, -24, 24, 48, 96, 22, "#FAD4B0", 6, 0.22);
       VB.celBox(ctx, -28, -4, 56, 56, 24, "#06B6D4", 6, 0.22);
+      VB.celBox(ctx, -27, 42, 54, 14, 6, "#0891B2", 4, 0.15);
       ctx.restore();
     });
 
-    // Tronco moletom ciano + avental opcional
+    // Tronco moletom ciano com gola, bolso canguru e estampa
     VB.celBox(ctx, -76, 8, 152, 164, 30, "#06B6D4", 6, 0.24);
+    VB.celBox(ctx, -44, 2, 88, 24, 12, "#0891B2", 5, 0.15); // gola/capuz
     if (acc.apron) {
       VB.celBox(ctx, -60, 28, 120, 138, 20, "#FEF3C7", 5.5, 0.18);
     } else {
-      drawLightningBolt(ctx, 0, 82, 1.15);
+      VB.celBox(ctx, -50, 114, 100, 44, 14, "#0891B2", 4.5, 0.14); // bolso canguru
+      drawLightningBolt(ctx, 0, 74, 1.1);
     }
 
     // Cabeça com inclinação orgânica
@@ -930,9 +937,21 @@ window.VB = window.VB || {};
     ctx.translate(0, -105);
     ctx.rotate(st.headRot);
 
-    [-108, 108].forEach((hx) => {
-      VB.celBox(ctx, hx - 16, -34, 32, 68, 14, "#7C3AED", 5.5, 0.2);
-    });
+    if (acc.headphones) {
+      ctx.beginPath();
+      ctx.arc(0, -18, 116, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.lineWidth = 14;
+      ctx.strokeStyle = "#1E293B";
+      ctx.stroke();
+      [-112, 112].forEach((hx) => {
+        VB.celBox(ctx, hx - 20, -40, 40, 76, 16, "#7C3AED", 5.5, 0.2);
+        VB.celBox(ctx, hx - 12, -26, 24, 48, 10, "#22D3EE", 3, 0);
+      });
+    } else {
+      [-108, 108].forEach((hx) => {
+        VB.celBox(ctx, hx - 16, -34, 32, 68, 14, "#7C3AED", 5.5, 0.2);
+      });
+    }
 
     VB.celBox(ctx, -102, -88, 204, 186, 44, "#FAD4B0", 6, 0.24);
 

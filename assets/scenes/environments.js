@@ -2494,8 +2494,12 @@ window.VB = window.VB || {};
       VB.celBox(ctx, W * 0.34, 385, 195 * S, 18 * S, 6, "#475569", 4, 0.15);
       VB.celBox(ctx, W * 0.38, 342, 36 * S, 42 * S, 6, "#FACC15", 4, 0);
 
-      // Mesa gamer + gabinete PC RGB + 2 monitores brilhantes
+      // Mesa gamer + sombra de profundidade + gabinete PC RGB + 2 monitores brilhantes
       const deskY = floorY - 115 * S;
+      ctx.fillStyle = "rgba(10, 8, 25, 0.35)";
+      ctx.beginPath();
+      ctx.ellipse(W * 0.36, floorY + 18 * S, 240 * S, 26 * S, 0, 0, Math.PI * 2);
+      ctx.fill();
       VB.celBox(ctx, W * 0.10, deskY, 510 * S, 28 * S, 10, "#0F172A", 6, 0.2);
       // Gabinete PC RGB
       VB.celBox(ctx, W * 0.50, deskY - 125 * S, 78 * S, 125 * S, 10, "#1E293B", 5, 0);
@@ -2538,6 +2542,13 @@ window.VB = window.VB || {};
     }
     if (cena.pix_valor !== undefined) {
       VB.drawPixCounter(ctx, W * 0.5, isL ? 86 : 155, t, progress, Number(cena.pix_valor), S);
+    }
+    if (cena.hud_roblox_status) {
+      const stW = isL ? 320 : 380;
+      const stX = isL ? W - stW - 36 : (W - stW) / 2;
+      const stY = isL ? 30 : 215;
+      VB.celBox(ctx, stX, stY, stW, 48, 14, "#0F172A", 4.5, 0.2);
+      strokedText(ctx, String(cena.hud_roblox_status), stX + stW / 2, stY + 32, isL ? 20 : 24, "#FACC15", 3.5);
     }
   };
 

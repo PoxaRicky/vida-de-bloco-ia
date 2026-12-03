@@ -1,0 +1,123 @@
+{
+  "titulo": "E Se a Professora Desse PROVA SURPRESA Valendo a Conta do Roblox? 📝😱 #shorts",
+  "formato": "short",
+  "marca_dagua": "PoxaRique!",
+  "arquivo_saida": "upgrade_02_prova_surpresa_poxarique.mp4",
+  "cenas": [
+    {
+      "id": 1,
+      "cenario": "escola_parkour",
+      "hud_badge": "PROVA SURPRESA!",
+      "hud_roblox_status": "CONTA: EM RISCO ⚠️",
+      "titulo_1": "PROVA VALENDO",
+      "titulo_2": "SEUS ROBUX!",
+      "voz": "professor",
+      "emocao": "gancho",
+      "texto": "Atenção! Prova surpresa agora! Quem tirar zero perde a conta do Roblox!",
+      "destaques": ["PROVA SURPRESA", "PERDE A CONTA"],
+      "personagens": [
+        {
+          "tipo": "professor",
+          "x": 0.30,
+          "y": 0.74,
+          "scale": 1.1,
+          "state": "talk",
+          "expr": "angry",
+          "accessories": { "glasses": "square", "item_in_hand": "clipboard" }
+        },
+        {
+          "tipo": "menino",
+          "x": 0.72,
+          "y": 0.76,
+          "scale": 1.05,
+          "state": "shock",
+          "expr": "panic",
+          "accessories": { "backpack": "#2563EB" }
+        }
+      ],
+      "camera": { "zoom": "punchZoom", "punchAt": 0.25, "shake": "intenso", "shakeAt": 0.25, "shakeDur": 0.5, "transition": "whip" },
+      "sfx": [{ "name": "alarm", "at": 0.1, "volume": 0.55 }, { "name": "vine_boom_lite", "at": 0.4, "volume": 0.6 }]
+    },
+    {
+      "id": 2,
+      "cenario": "escola_parkour",
+      "hud_badge": "MODO GÊNIO",
+      "hud_roblox_status": "COLA INVISÍVEL 🤫",
+      "voz": "menino",
+      "emocao": "dramatico",
+      "texto": "Calma! Eu vou ativar o poder da cola invisível sem ninguém perceber!",
+      "destaques": ["COLA INVISÍVEL", "NINGUÉM"],
+      "personagens": [
+        {
+          "tipo": "menino",
+          "fromX": 0.22,
+          "toX": 0.78,
+          "fromY": 0.76,
+          "toY": 0.76,
+          "path": "jump_platforms",
+          "hops": 3,
+          "scale": 1.05,
+          "state": "jump",
+          "expr": "happy",
+          "accessories": { "glasses": "cool", "backpack": "#2563EB" }
+        }
+      ],
+      "camera": { "zoom": "zoomIn", "followTarget": "menino", "shake": "none", "transition": "slide" },
+      "sfx": [{ "name": "jump", "at": 0.15, "volume": 0.5 }, { "name": "powerup", "at": 0.55, "volume": 0.55 }]
+    },
+    {
+      "id": 3,
+      "cenario": "escola_parkour",
+      "hud_badge": "PLOT TWIST!",
+      "hud_roblox_status": "NOTA: 0,0 ❌",
+      "voz": "professor",
+      "emocao": "bravo",
+      "texto": "Eu vi essa cola! Você colou a resposta da prova de ciências na de matemática!",
+      "destaques": ["EU VI", "ZERO"],
+      "personagens": [
+        {
+          "tipo": "professor",
+          "x": 0.35,
+          "y": 0.74,
+          "scale": 1.12,
+          "state": "talk",
+          "expr": "angry",
+          "accessories": { "glasses": "square", "item_in_hand": "ruler" }
+        },
+        {
+          "tipo": "menino",
+          "x": 0.70,
+          "y": 0.76,
+          "scale": 1.05,
+          "state": "panic",
+          "expr": "panic",
+          "accessories": { "backpack": "#2563EB" }
+        }
+      ],
+      "camera": { "zoom": "punchZoom", "punchAt": 0.2, "shake": "medio", "shakeAt": 0.2, "shakeDur": 0.5, "transition": "flash" },
+      "sfx": [{ "name": "error_buzzer", "at": 0.15, "volume": 0.65 }, { "name": "shock", "at": 0.45, "volume": 0.5 }]
+    },
+    {
+      "id": 4,
+      "cenario": "quarto_gamer",
+      "hud_badge": "E AGORA?!",
+      "voz": "narrador",
+      "emocao": "animado",
+      "texto": "Você estudaria de verdade ou arriscaria tudo? Comenta aí!",
+      "destaques": ["ESTUDARIA", "COMENTA"],
+      "personagens": [
+        {
+          "tipo": "menino",
+          "x": 0.52,
+          "y": 0.74,
+          "scale": 1.15,
+          "state": "talk",
+          "expr": "happy",
+          "accessories": { "headphones": true, "hat": "cap" }
+        }
+      ],
+      "camera": { "zoom": "zoomOut", "shake": "none", "transition": "cut" },
+      "sfx": [{ "name": "pop", "at": 0.15, "volume": 0.5 }]
+    }
+  ]
+}

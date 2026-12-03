@@ -1,0 +1,113 @@
+{
+  "titulo": "E Se Você Mandasse 10 MIL REAIS no Pix Errado? 💸😱 #shorts",
+  "formato": "short",
+  "marca_dagua": "PoxaRique!",
+  "arquivo_saida": "upgrade_03_pix_errado_poxarique.mp4",
+  "cenas": [
+    {
+      "id": 1,
+      "cenario": "quarto_gamer",
+      "hud_badge": "PIX ENVIADO!",
+      "pix_valor": 10000,
+      "titulo_1": "MANDEI 10 MIL",
+      "titulo_2": "NO PIX ERRADO!",
+      "voz": "menino",
+      "emocao": "gancho",
+      "texto": "Não! Eu mandei dez mil reais pro número errado sem querer!",
+      "destaques": ["DEZ MIL", "NÚMERO ERRADO"],
+      "personagens": [
+        {
+          "tipo": "menino",
+          "x": 0.64,
+          "y": 0.73,
+          "scale": 1.15,
+          "state": "shock",
+          "expr": "panic",
+          "accessories": { "headphones": true, "item_in_hand": "pix_phone" }
+        }
+      ],
+      "camera": { "zoom": "punchZoom", "punchAt": 0.2, "shake": "intenso", "shakeAt": 0.2, "shakeDur": 0.6, "transition": "whip" },
+      "sfx": [{ "name": "pix_ding", "at": 0.1, "volume": 0.6 }, { "name": "error_buzzer", "at": 0.35, "volume": 0.6 }]
+    },
+    {
+      "id": 2,
+      "cenario": "rua_cidade",
+      "hud_badge": "CORRENDO ATRÁS",
+      "hud_roblox_status": "SALDO: R$ 0,00 😭",
+      "voz": "menino",
+      "emocao": "panico",
+      "texto": "Eu preciso descobrir quem recebeu esse dinheiro antes que gastem tudo!",
+      "destaques": ["DESCOBRIR", "GASTEM TUDO"],
+      "personagens": [
+        {
+          "tipo": "menino",
+          "fromX": 0.15,
+          "toX": 0.85,
+          "fromY": 0.76,
+          "toY": 0.76,
+          "path": "run",
+          "scale": 1.05,
+          "state": "run",
+          "expr": "panic",
+          "accessories": { "backpack": "#EF4444", "item_in_hand": "pix_phone" }
+        }
+      ],
+      "camera": { "zoom": "zoomIn", "followTarget": "menino", "shake": "leve", "transition": "slide" },
+      "sfx": [{ "name": "whoosh", "at": 0.1, "volume": 0.55 }]
+    },
+    {
+      "id": 3,
+      "cenario": "casa_vo",
+      "hud_badge": "PLOT TWIST!",
+      "hud_roblox_status": "CHEFE FINAL: MÃE 👑",
+      "voz": "mae",
+      "emocao": "bravo",
+      "texto": "Obrigado pelo Pix, meu filho! Agora vai pagar a conta de luz e o mercado!",
+      "destaques": ["OBRIGADO", "CONTA DE LUZ"],
+      "personagens": [
+        {
+          "tipo": "mae",
+          "x": 0.34,
+          "y": 0.74,
+          "scale": 1.15,
+          "state": "celebrate",
+          "expr": "happy",
+          "accessories": { "crown": true, "glasses": "cool", "item_in_hand": "money" }
+        },
+        {
+          "tipo": "menino",
+          "x": 0.72,
+          "y": 0.76,
+          "scale": 1.02,
+          "state": "panic",
+          "expr": "panic",
+          "accessories": { "backpack": "#EF4444" }
+        }
+      ],
+      "camera": { "zoom": "punchZoom", "punchAt": 0.25, "shake": "medio", "shakeAt": 0.25, "shakeDur": 0.5, "transition": "flash" },
+      "sfx": [{ "name": "cash_register", "at": 0.15, "volume": 0.65 }, { "name": "vine_boom_lite", "at": 0.45, "volume": 0.6 }]
+    },
+    {
+      "id": 4,
+      "cenario": "quarto_gamer",
+      "hud_badge": "COMENTA AÍ!",
+      "voz": "narrador",
+      "emocao": "animado",
+      "texto": "Você pediria de volta ou aceitaria a derrota? Comenta aí!",
+      "destaques": ["PEDIRIA", "COMENTA"],
+      "personagens": [
+        {
+          "tipo": "menino",
+          "x": 0.52,
+          "y": 0.74,
+          "scale": 1.15,
+          "state": "talk",
+          "expr": "happy",
+          "accessories": { "headphones": true }
+        }
+      ],
+      "camera": { "zoom": "zoomOut", "shake": "none", "transition": "cut" },
+      "sfx": [{ "name": "pop", "at": 0.15, "volume": 0.5 }]
+    }
+  ]
+}
