@@ -6,7 +6,7 @@
   "cenas": [
     {
       "id": 1,
-      "cenario": "quarto_gamer",
+      "ambiente": "quarto_gamer",
       "hud_badge": "PIX ENVIADO!",
       "pix_valor": 10000,
       "titulo_1": "MANDEI 10 MIL",
@@ -19,7 +19,7 @@
         {
           "tipo": "menino",
           "x": 0.64,
-          "y": 0.73,
+          "y": 0.65,
           "scale": 1.15,
           "state": "shock",
           "expr": "panic",
@@ -31,7 +31,7 @@
     },
     {
       "id": 2,
-      "cenario": "rua_cidade",
+      "ambiente": "rua_cidade",
       "hud_badge": "CORRENDO ATRÁS",
       "hud_roblox_status": "SALDO: R$ 0,00 😭",
       "voz": "menino",
@@ -43,8 +43,8 @@
           "tipo": "menino",
           "fromX": 0.15,
           "toX": 0.85,
-          "fromY": 0.76,
-          "toY": 0.76,
+          "fromY": 0.66,
+          "toY": 0.66,
           "path": "run",
           "scale": 1.05,
           "state": "run",
@@ -57,7 +57,7 @@
     },
     {
       "id": 3,
-      "cenario": "casa_vo",
+      "ambiente": "casa_vo",
       "hud_badge": "PLOT TWIST!",
       "hud_roblox_status": "CHEFE FINAL: MÃE 👑",
       "voz": "mae",
@@ -68,7 +68,7 @@
         {
           "tipo": "mae",
           "x": 0.34,
-          "y": 0.74,
+          "y": 0.65,
           "scale": 1.15,
           "state": "celebrate",
           "expr": "happy",
@@ -77,7 +77,7 @@
         {
           "tipo": "menino",
           "x": 0.72,
-          "y": 0.76,
+          "y": 0.66,
           "scale": 1.02,
           "state": "panic",
           "expr": "panic",
@@ -89,7 +89,7 @@
     },
     {
       "id": 4,
-      "cenario": "quarto_gamer",
+      "ambiente": "quarto_gamer",
       "hud_badge": "COMENTA AÍ!",
       "voz": "narrador",
       "emocao": "animado",
@@ -99,7 +99,7 @@
         {
           "tipo": "menino",
           "x": 0.52,
-          "y": 0.74,
+          "y": 0.65,
           "scale": 1.15,
           "state": "talk",
           "expr": "happy",

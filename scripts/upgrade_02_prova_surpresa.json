@@ -6,7 +6,7 @@
   "cenas": [
     {
       "id": 1,
-      "cenario": "escola_parkour",
+      "ambiente": "escola_parkour",
       "hud_badge": "PROVA SURPRESA!",
       "hud_roblox_status": "CONTA: EM RISCO ⚠️",
       "titulo_1": "PROVA VALENDO",
@@ -19,7 +19,7 @@
         {
           "tipo": "professor",
           "x": 0.30,
-          "y": 0.74,
+          "y": 0.65,
           "scale": 1.1,
           "state": "talk",
           "expr": "angry",
@@ -28,7 +28,7 @@
         {
           "tipo": "menino",
           "x": 0.72,
-          "y": 0.76,
+          "y": 0.66,
           "scale": 1.05,
           "state": "shock",
           "expr": "panic",
@@ -40,7 +40,7 @@
     },
     {
       "id": 2,
-      "cenario": "escola_parkour",
+      "ambiente": "escola_parkour",
       "hud_badge": "MODO GÊNIO",
       "hud_roblox_status": "COLA INVISÍVEL 🤫",
       "voz": "menino",
@@ -52,8 +52,8 @@
           "tipo": "menino",
           "fromX": 0.22,
           "toX": 0.78,
-          "fromY": 0.76,
-          "toY": 0.76,
+          "fromY": 0.66,
+          "toY": 0.66,
           "path": "jump_platforms",
           "hops": 3,
           "scale": 1.05,
@@ -67,7 +67,7 @@
     },
     {
       "id": 3,
-      "cenario": "escola_parkour",
+      "ambiente": "escola_parkour",
       "hud_badge": "PLOT TWIST!",
       "hud_roblox_status": "NOTA: 0,0 ❌",
       "voz": "professor",
@@ -78,7 +78,7 @@
         {
           "tipo": "professor",
           "x": 0.35,
-          "y": 0.74,
+          "y": 0.65,
           "scale": 1.12,
           "state": "talk",
           "expr": "angry",
@@ -87,7 +87,7 @@
         {
           "tipo": "menino",
           "x": 0.70,
-          "y": 0.76,
+          "y": 0.66,
           "scale": 1.05,
           "state": "panic",
           "expr": "panic",
@@ -99,7 +99,7 @@
     },
     {
       "id": 4,
-      "cenario": "quarto_gamer",
+      "ambiente": "quarto_gamer",
       "hud_badge": "E AGORA?!",
       "voz": "narrador",
       "emocao": "animado",
@@ -109,11 +109,11 @@
         {
           "tipo": "menino",
           "x": 0.52,
-          "y": 0.74,
+          "y": 0.65,
           "scale": 1.15,
           "state": "talk",
           "expr": "happy",
-          "accessories": { "headphones": true, "hat": "cap" }
+          "accessories": { "headphones": true }
         }
       ],
       "camera": { "zoom": "zoomOut", "shake": "none", "transition": "cut" },

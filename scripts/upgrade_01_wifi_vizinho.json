@@ -6,7 +6,7 @@
   "cenas": [
     {
       "id": 1,
-      "cenario": "quarto_gamer",
+      "ambiente": "quarto_gamer",
       "hud_badge": "FINAL DO TORNEIO",
       "hud_roblox_status": "PING: 9999ms ❌",
       "titulo_1": "E SE O WI-FI",
@@ -19,7 +19,7 @@
         {
           "tipo": "menino",
           "x": 0.65,
-          "y": 0.72,
+          "y": 0.65,
           "scale": 1.15,
           "state": "shock",
           "expr": "panic",
@@ -31,7 +31,7 @@
     },
     {
       "id": 2,
-      "cenario": "rua_cidade",
+      "ambiente": "rua_cidade",
       "hud_badge": "MODO STEALTH",
       "hud_roblox_status": "BUSCANDO WI-FI...",
       "voz": "menino",
@@ -43,8 +43,8 @@
           "tipo": "menino",
           "fromX": 0.18,
           "toX": 0.82,
-          "fromY": 0.76,
-          "toY": 0.76,
+          "fromY": 0.66,
+          "toY": 0.66,
           "path": "run",
           "scale": 1.05,
           "state": "run",
@@ -57,7 +57,7 @@
     },
     {
       "id": 3,
-      "cenario": "servidor_admin",
+      "ambiente": "servidor_admin",
       "hud_badge": "PLOT TWIST!",
       "hud_roblox_status": "SINAL: 100% ✅",
       "voz": "menino",
@@ -69,8 +69,8 @@
           "tipo": "menino",
           "fromX": 0.25,
           "toX": 0.72,
-          "fromY": 0.75,
-          "toY": 0.75,
+          "fromY": 0.65,
+          "toY": 0.65,
           "path": "jump_platforms",
           "hops": 2,
           "scale": 1.08,
@@ -84,7 +84,7 @@
     },
     {
       "id": 4,
-      "cenario": "rua_cidade",
+      "ambiente": "rua_cidade",
       "hud_badge": "CHEFE FINAL!",
       "hud_roblox_status": "ROTEADOR DESLIGADO",
       "voz": "mae",
@@ -95,7 +95,7 @@
         {
           "tipo": "mae",
           "x": 0.34,
-          "y": 0.75,
+          "y": 0.66,
           "scale": 1.12,
           "state": "talk",
           "expr": "angry",
@@ -104,7 +104,7 @@
         {
           "tipo": "menino",
           "x": 0.72,
-          "y": 0.76,
+          "y": 0.66,
           "scale": 1.02,
           "state": "panic",
           "expr": "panic",
@@ -116,7 +116,7 @@
     },
     {
       "id": 5,
-      "cenario": "quarto_gamer",
+      "ambiente": "quarto_gamer",
       "hud_badge": "COMENTA AÍ!",
       "voz": "narrador",
       "emocao": "animado",
@@ -126,7 +126,7 @@
         {
           "tipo": "menino",
           "x": 0.52,
-          "y": 0.74,
+          "y": 0.65,
           "scale": 1.15,
           "state": "celebrate",
           "expr": "happy",
