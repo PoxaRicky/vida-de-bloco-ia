@@ -24,14 +24,14 @@ VOICE_CONFIG_EDGE = {
 }
 
 EMOTION_MODIFIERS = {
-    "gancho":      {"rate_delta": 5,  "pitch_delta": 3},
-    "animado":     {"rate_delta": 6,  "pitch_delta": 4},
-    "choque":      {"rate_delta": 8,  "pitch_delta": 6},
-    "panico":      {"rate_delta": 10, "pitch_delta": 7},
-    "dramatico":   {"rate_delta": -6, "pitch_delta": -4},
+    "gancho":      {"rate_delta": 8,  "pitch_delta": 5},
+    "animado":     {"rate_delta": 8,  "pitch_delta": 6},
+    "choque":      {"rate_delta": 10, "pitch_delta": 8},
+    "panico":      {"rate_delta": 12, "pitch_delta": 9},
+    "dramatico":   {"rate_delta": -7, "pitch_delta": -5},
     "acolhedor":   {"rate_delta": -4, "pitch_delta": -2},
-    "bravo":       {"rate_delta": 5,  "pitch_delta": -3},
-    "comemorando": {"rate_delta": 7,  "pitch_delta": 5},
+    "bravo":       {"rate_delta": 7,  "pitch_delta": -5},
+    "comemorando": {"rate_delta": 9,  "pitch_delta": 7},
     "neutro":      {"rate_delta": 0,  "pitch_delta": 0},
 }
 

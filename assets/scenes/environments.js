@@ -2126,9 +2126,66 @@ window.VB = window.VB || {};
       const lavaY = H * 0.74;
       const skyG = ctx.createLinearGradient(0, 0, 0, lavaY);
       skyG.addColorStop(0, "#1E1B4B");
-      skyG.addColorStop(1, "#312E81");
+      skyG.addColorStop(0.65, "#312E81");
+      skyG.addColorStop(1, "#4338CA");
       ctx.fillStyle = skyG;
       ctx.fillRect(0, 0, W, lavaY);
+
+      // Textura de parede escolar + rodapé
+      ctx.save();
+      ctx.fillStyle = "rgba(15, 23, 42, 0.28)";
+      ctx.fillRect(0, lavaY - 110 * S, W, 110 * S);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+      ctx.lineWidth = 2;
+      for (let wy = 140; wy < lavaY - 110 * S; wy += 70) {
+        ctx.beginPath();
+        ctx.moveTo(0, wy);
+        ctx.lineTo(W, wy);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      const hookShowing = Boolean(cena.titulo_1) && (isThumb || t <= 2.65);
+
+      // Janelas escolares ao fundo (abaixam quando há título de gancho)
+      const winTop = hookShowing ? 470 : 240;
+      [W * 0.14, W * 0.86].forEach((wx) => {
+        VB.celBox(ctx, wx - 72 * S, winTop, 144 * S, 180 * S, 12, "#0F172A", 5, 0.15);
+        VB.celBox(ctx, wx - 60 * S, winTop + 12, 56 * S, 76 * S, 6, "#38BDF8", 3, 0);
+        VB.celBox(ctx, wx + 4 * S, winTop + 12, 56 * S, 76 * S, 6, "#38BDF8", 3, 0);
+        VB.celBox(ctx, wx - 60 * S, winTop + 96, 56 * S, 72 * S, 6, "#0284C7", 3, 0);
+        VB.celBox(ctx, wx + 4 * S, winTop + 96, 56 * S, 72 * S, 6, "#0284C7", 3, 0);
+      });
+
+      // Armários escolares (lockers) nas laterais
+      [W * 0.04, W * 0.90].forEach((lx, li) => {
+        const lCol = li === 0 ? "#2563EB" : "#DC2626";
+        VB.celBox(ctx, lx, lavaY - 260 * S, 68 * S, 210 * S, 8, lCol, 5, 0.22);
+        ctx.fillStyle = "#0F172A";
+        ctx.fillRect(lx + 14 * S, lavaY - 240 * S, 40 * S, 8 * S);
+        ctx.fillRect(lx + 14 * S, lavaY - 224 * S, 40 * S, 8 * S);
+        ctx.fillStyle = "#FACC15";
+        ctx.fillRect(lx + 48 * S, lavaY - 165 * S, 10 * S, 18 * S);
+      });
+
+      // Relógio escolar na parede (oculto durante o título de gancho para não colidir)
+      if (!hookShowing) {
+        const clockY = 225;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(W * 0.5, clockY, 34 * S, 0, Math.PI * 2);
+        ctx.fillStyle = "#F8FAFC";
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = OUTLINE;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(W * 0.5, clockY);
+        ctx.lineTo(W * 0.5 + Math.cos(t * 2) * 18 * S, clockY + Math.sin(t * 2) * 18 * S);
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.restore();
+      }
 
       const alarmGlow = 0.45 + Math.abs(Math.sin(t * 8)) * 0.55;
       ctx.save();
@@ -2137,7 +2194,6 @@ window.VB = window.VB || {};
       ctx.fillRect(0, 0, W, 240);
       ctx.restore();
 
-      const hookShowing = Boolean(cena.titulo_1) && (isThumb || t <= 2.65);
       const boardY = hookShowing ? 525 : 295;
       VB.celBox(ctx, W * 0.5 - 310 * S, boardY, 620 * S, 165 * S, 18, "#064E3B", 7, 0.15);
       strokedText(ctx, cena.lousa_texto || "PROVA SURPRESA = CHÃO É LAVA!", W * 0.5, boardY + 84 * S, Math.round(30 * S), "#FEF08A", 6);
@@ -2154,6 +2210,17 @@ window.VB = window.VB || {};
       });
 
       VB.drawBubblingHazard(ctx, W, H, lavaY, t, cena.hazard_tipo || "lava");
+
+      // Partículas de brasa subindo da lava
+      ctx.save();
+      for (let e = 0; e < 14; e++) {
+        const ex = ((e * 97 + t * 25) % W);
+        const ey = lavaY - ((t * (70 + (e % 4) * 25) + e * 60) % 280);
+        ctx.globalAlpha = 0.65;
+        ctx.fillStyle = e % 2 === 0 ? "#FACC15" : "#FB923C";
+        ctx.fillRect(ex, ey, 7 * S, 7 * S);
+      }
+      ctx.restore();
 
       if (!Array.isArray(cena.personagens) || cena.personagens.length === 0) {
         VB.drawProfessor(ctx, {
@@ -2241,23 +2308,45 @@ window.VB = window.VB || {};
         VB.renderSceneActors(ctx, W, H, cena.personagens, t, sceneDur, progress, S);
       }
     } else if (envName === "rua_cidade") {
-      // Rua brasileira animada com prédios em parallax, semáforo e asfalto de blocos
+      // Rua brasileira animada com prédios em parallax, janelas, árvores, calçada e semáforo
       const roadY = H * 0.69;
       const sky = ctx.createLinearGradient(0, 0, 0, roadY);
       sky.addColorStop(0, "#0284C7");
       sky.addColorStop(1, "#7DD3FC");
+      ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, roadY);
 
       VB.drawParallaxClouds(ctx, W, t, 315, 0.9 * S);
 
-      // Prédios ao fundo com leve deslocamento parallax
+      // Prédios ao fundo com janelas iluminadas e portas
       const pShift = (t * 24) % 240;
       const bColors = ["#F97316", "#8B5CF6", "#FACC15", "#EC4899", "#22C55E", "#38BDF8"];
       for (let i = -1; i < 6; i++) {
         const bx = i * 240 - pShift;
-        const bh = (250 + ((i + 10) % 3) * 85) * S;
+        const bh = (270 + ((i + 10) % 3) * 85) * S;
         VB.celBox(ctx, bx, roadY - bh, 222, bh, 14, bColors[(i + 10) % bColors.length], 6, 0.22);
+        // Janelas em grade nos prédios
+        for (let wy = roadY - bh + 28 * S; wy < roadY - 70 * S; wy += 48 * S) {
+          for (let wx = bx + 26; wx < bx + 185; wx += 48) {
+            ctx.fillStyle = ((i + Math.floor(wy)) % 2 === 0) ? "#FEF08A" : "#E0F2FE";
+            ctx.fillRect(wx, wy, 28, 30 * S);
+          }
+        }
+        // Porta do prédio
+        VB.celBox(ctx, bx + 86, roadY - 62 * S, 50, 62 * S, 6, "#1E293B", 4, 0);
       }
+
+      // Calçada com meio-fio
+      ctx.fillStyle = "#CBD5E1";
+      ctx.fillRect(0, roadY - 26 * S, W, 26 * S);
+      ctx.fillStyle = "#94A3B8";
+      ctx.fillRect(0, roadY - 6 * S, W, 6 * S);
+
+      // Árvores em blocos na calçada
+      [W * 0.14, W * 0.62].forEach((tx) => {
+        VB.celBox(ctx, tx - 10 * S, roadY - 110 * S, 20 * S, 90 * S, 4, "#78350F", 4, 0);
+        VB.celBox(ctx, tx - 44 * S, roadY - 185 * S, 88 * S, 82 * S, 14, "#16A34A", 5, 0.2);
+      });
 
       drawStuddedStreet(ctx, W, H, roadY);
 
@@ -2294,7 +2383,7 @@ window.VB = window.VB || {};
         VB.drawPixCounter(ctx, W * 0.48, 215, t, progress, Number(cena.pix_valor), 0.9 * S);
       }
     } else if (envName === "servidor_admin") {
-      // Sala futurista do Servidor Admin com colunas neon, porta de cofre abrindo e cubos flutuantes
+      // Sala futurista do Servidor Admin com racks de servidores, cabos neon, porta de cofre e barra BOSS/PING
       const floorY = H * 0.72;
       ctx.fillStyle = "#090D1F";
       ctx.fillRect(0, 0, W, H);
@@ -2308,6 +2397,19 @@ window.VB = window.VB || {};
         ctx.fillRect(cx, cy - 90, 8, 90);
       }
       ctx.restore();
+
+      // Racks de servidores nas laterais piscando LEDs
+      [W * 0.04, W * 0.84].forEach((rx, ri) => {
+        VB.celBox(ctx, rx, floorY - 340 * S, 110 * S, 340 * S, 10, "#1E293B", 5, 0.25);
+        for (let row = 0; row < 7; row++) {
+          const ry = floorY - (315 - row * 44) * S;
+          ctx.fillStyle = "#0F172A";
+          ctx.fillRect(rx + 12 * S, ry, 86 * S, 24 * S);
+          const blink = Math.floor(t * 5 + row + ri) % 3;
+          ctx.fillStyle = blink === 0 ? "#EF4444" : blink === 1 ? "#22D3EE" : "#5CE65C";
+          ctx.fillRect(rx + 20 * S, ry + 7 * S, 12 * S, 10 * S);
+        }
+      });
 
       // Piso gradeado neon
       ctx.fillStyle = "#111827";
@@ -2330,6 +2432,11 @@ window.VB = window.VB || {};
       VB.isoCube(ctx, W * 0.16, 440 + Math.sin(t * 4) * 18, 84 * S, "#FDE047", "#EAB308", "#CA8A04", 5.5);
       VB.isoCube(ctx, W * 0.82, 460 + Math.cos(t * 4) * 18, 84 * S, "#4ADE80", "#22C55E", "#15803D", 5.5);
 
+      // Barra de PING 999ms / BOSS HP estilo Roblox (centralizada e acima de PAINEL ADMIN)
+      VB.celBox(ctx, W * 0.5 - 210 * S, 235, 420 * S, 46 * S, 12, "#0F172A", 5, 0.2);
+      VB.celBox(ctx, W * 0.5 - 200 * S, 242, (120 + Math.abs(Math.sin(t * 6)) * 270) * S, 32 * S, 8, "#EF4444", 0, 0);
+      strokedText(ctx, "BOSS FIGHT • PING 999ms", W * 0.5, 265, Math.round(21 * S), "#FFFFFF", 4);
+
       if (!Array.isArray(cena.personagens) || cena.personagens.length === 0) {
         VB.drawBoy(ctx, {
           x: W * 0.5,
@@ -2347,12 +2454,18 @@ window.VB = window.VB || {};
         VB.renderSceneActors(ctx, W, H, cena.personagens, t, sceneDur, progress, S);
       }
     } else if (envName === "quarto_gamer") {
-      // Quarto Gamer RGB com fita LED animada, setup duplo de monitores e janela noturna
+      // Quarto Gamer RGB rico: janela noturna, pôsteres, prateleira, fita LED, PC RGB, setup duplo, cadeira e tapete
       const floorY = H * 0.72;
-      ctx.fillStyle = "#1E1B4B";
+      const wallG = ctx.createLinearGradient(0, 0, 0, floorY);
+      wallG.addColorStop(0, "#17143D");
+      wallG.addColorStop(1, "#26215E");
+      ctx.fillStyle = wallG;
       ctx.fillRect(0, 0, W, floorY);
+
       ctx.fillStyle = "#312E81";
       ctx.fillRect(0, floorY, W, H - floorY);
+      // Tapete gamer no chão
+      VB.celBox(ctx, W * 0.12, floorY + 28 * S, W * 0.76, 130 * S, 18, "#1E1B4B", 5, 0.18);
       ctx.beginPath();
       ctx.moveTo(0, floorY);
       ctx.lineTo(W, floorY);
@@ -2365,13 +2478,34 @@ window.VB = window.VB || {};
       ctx.fillStyle = hueColor;
       ctx.fillRect(0, 308, W, 12);
 
-      // Mesa gamer + 2 monitores brilhantes
+      // Janela noturna à direita com lua e estrelas
+      VB.celBox(ctx, W * 0.68, 345, 220 * S, 210 * S, 14, "#0F172A", 6, 0.2);
+      VB.celBox(ctx, W * 0.695, 360, 190 * S, 180 * S, 8, "#020617", 0, 0);
+      ctx.fillStyle = "#FEF08A";
+      ctx.beginPath();
+      ctx.arc(W * 0.74, 415, 26 * S, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      [[0.80, 390], [0.83, 440], [0.77, 465]].forEach(([sx, sy]) => ctx.fillRect(W * sx, sy, 6, 6));
+
+      // Pôster gamer na parede esquerda + prateleira
+      VB.celBox(ctx, W * 0.14, 345, 130 * S, 155 * S, 10, "#DC2626", 5, 0.15);
+      strokedText(ctx, "BLOX", W * 0.14 + 65 * S, 428, Math.round(24 * S), "#FACC15", 4);
+      VB.celBox(ctx, W * 0.34, 385, 195 * S, 18 * S, 6, "#475569", 4, 0.15);
+      VB.celBox(ctx, W * 0.38, 342, 36 * S, 42 * S, 6, "#FACC15", 4, 0);
+
+      // Mesa gamer + gabinete PC RGB + 2 monitores brilhantes
       const deskY = floorY - 115 * S;
-      VB.celBox(ctx, W * 0.14, deskY, 440 * S, 28 * S, 10, "#0F172A", 6, 0.2);
-      VB.celBox(ctx, W * 0.17, deskY - 135 * S, 185 * S, 118 * S, 14, "#111827", 6, 0);
-      VB.celBox(ctx, W * 0.185, deskY - 122 * S, 155 * S, 92 * S, 8, "#06B6D4", 4, 0);
-      VB.celBox(ctx, W * 0.37, deskY - 135 * S, 185 * S, 118 * S, 14, "#111827", 6, 0);
-      VB.celBox(ctx, W * 0.385, deskY - 122 * S, 155 * S, 92 * S, 8, "#8B5CF6", 4, 0);
+      VB.celBox(ctx, W * 0.10, deskY, 510 * S, 28 * S, 10, "#0F172A", 6, 0.2);
+      // Gabinete PC RGB
+      VB.celBox(ctx, W * 0.50, deskY - 125 * S, 78 * S, 125 * S, 10, "#1E293B", 5, 0);
+      ctx.fillStyle = hueColor;
+      ctx.fillRect(W * 0.515, deskY - 108 * S, 46 * S, 85 * S);
+      // Monitores
+      VB.celBox(ctx, W * 0.14, deskY - 135 * S, 175 * S, 118 * S, 14, "#111827", 6, 0);
+      VB.celBox(ctx, W * 0.155, deskY - 122 * S, 145 * S, 92 * S, 8, "#06B6D4", 4, 0);
+      VB.celBox(ctx, W * 0.325, deskY - 135 * S, 175 * S, 118 * S, 14, "#111827", 6, 0);
+      VB.celBox(ctx, W * 0.34, deskY - 122 * S, 145 * S, 92 * S, 8, "#8B5CF6", 4, 0);
 
       if (!Array.isArray(cena.personagens) || cena.personagens.length === 0) {
         VB.drawBoy(ctx, { x: W * 0.68, y: floorY - 125 * S, scale: 1.28 * S, state: "talk", expr: "happy", t, progress });
