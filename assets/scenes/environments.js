@@ -2516,9 +2516,6 @@ window.VB = window.VB || {};
       } else {
         VB.renderSceneActors(ctx, W, H, cena.personagens, t, sceneDur, progress, S);
       }
-      if (cena.pix_valor !== undefined) {
-        VB.drawPixCounter(ctx, W * 0.48, 215, t, progress, Number(cena.pix_valor), 0.92 * S);
-      }
     } else if (Array.isArray(cena.personagens) && cena.personagens.length > 0) {
       // Fallback universal customizado
       drawSunburst(ctx, W, H, t, "#4F46E5", "#312E81");
