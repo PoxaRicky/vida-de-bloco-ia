@@ -1,0 +1,167 @@
+{
+  "titulo": "O que sua MÃE vê vs. O que VOCÊ vê no Roblox! 😂 #shorts",
+  "formato": "short",
+  "marca_dagua": "PoxaRique!",
+  "arquivo_saida": "capy_mae_vs_voce_poxarique.mp4",
+  "cenas": [
+    {
+      "id": "hook_mae_vs_voce",
+      "voz": "menino",
+      "emocao": "gancho",
+      "texto": "O que sua mãe vê quando você joga Roblox versus o que você realmente vê!",
+      "ambiente": "quarto_gamer",
+      "titulo_1": "O QUE SUA MÃE VÊ",
+      "titulo_2": "VS O QUE VOCÊ VÊ",
+      "titulo_3": "NO ROBLOX!",
+      "hud_badge": "MÃE VS VOCÊ",
+      "camera": { "zoom": "punchZoom", "punchAt": 0.12, "shake": "leve" },
+      "sfx": [
+        { "name": "whoosh", "at": 0.0, "volume": 0.5 },
+        { "name": "pop", "at": 0.8, "volume": 0.55 }
+      ],
+      "personagens": [
+        {
+          "id": "menino_hook",
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.62,
+          "scale": 1.18,
+          "state": "talk",
+          "accessories": { "hat": "cap", "glasses": "cool" },
+          "nametag": "Você_Gamer"
+        }
+      ],
+      "destaque": { "MÃE": "#FF5733", "ROBLOX": "#FFD426", "VOCÊ": "#5CE65C" }
+    },
+    {
+      "id": "mae_vendo",
+      "voz": "mae",
+      "emocao": "bravo",
+      "texto": "Pra ela, você só tá mexendo um bonequinho quadrado parado olhando pra parede!",
+      "ambiente": "quarto_gamer",
+      "hud_badge": "VISÃO DA MÃE",
+      "camera": { "zoom": "zoomIn", "transition": "whip" },
+      "sfx": [
+        { "name": "whoosh", "at": 0.0, "volume": 0.45 },
+        { "name": "error_buzzer", "at": 1.1, "volume": 0.4 }
+      ],
+      "personagens": [
+        {
+          "id": "mae_olhando",
+          "tipo": "mae",
+          "x": 0.3,
+          "y": 0.62,
+          "scale": 1.12,
+          "state": "talk",
+          "accessories": { "item_in_hand": "chinelo" },
+          "nametag": "Mãe_Desconfiada"
+        },
+        {
+          "id": "noob_parado",
+          "tipo": "npc",
+          "x": 0.72,
+          "y": 0.63,
+          "scale": 1.05,
+          "state": "idle",
+          "nametag": "Boneco_Parado"
+        }
+      ],
+      "destaque": { "BONEQUINHO": "#FFD426", "QUADRADO": "#FF5733", "PARADO": "#38BDF8" }
+    },
+    {
+      "id": "voce_boss",
+      "voz": "menino",
+      "emocao": "panico",
+      "texto": "Mas pra você é uma boss fight épica com o ping em novecentos e noventa e nove!",
+      "ambiente": "servidor_admin",
+      "hud_badge": "PING 999MS",
+      "camera": { "zoom": "punchZoom", "punchAt": 0.2, "shake": "intenso", "shakeAt": 0.3, "shakeDur": 1.2, "transition": "flash" },
+      "sfx": [
+        { "name": "alarm", "at": 0.0, "volume": 0.45 },
+        { "name": "vine_boom_lite", "at": 0.5, "volume": 0.6 },
+        { "name": "jump", "at": 1.2, "volume": 0.5 }
+      ],
+      "personagens": [
+        {
+          "id": "heroi_boss",
+          "tipo": "menino",
+          "fromX": 0.22,
+          "toX": 0.68,
+          "fromY": 0.62,
+          "toY": 0.58,
+          "path": "jump_platforms",
+          "hops": 2,
+          "jumpArc": 130,
+          "scale": 1.15,
+          "goldenShoes": true,
+          "nametag": "Pro_Lagado"
+        }
+      ],
+      "destaque": { "BOSS": "#FF5733", "ÉPICA": "#FFD426", "PING": "#38BDF8" }
+    },
+    {
+      "id": "mae_pausa_online",
+      "voz": "mae",
+      "emocao": "dramatico",
+      "texto": "E bem na hora do último golpe, ela manda: pausa esse jogo online e vem lavar a louça!",
+      "ambiente": "quarto_gamer",
+      "hud_badge": "PAUSAR ONLINE?!",
+      "camera": { "zoom": "zoomOut", "shake": "medio", "shakeAt": 0.6, "transition": "slide" },
+      "sfx": [
+        { "name": "whoosh", "at": 0.0, "volume": 0.45 },
+        { "name": "shock", "at": 0.9, "volume": 0.55 }
+      ],
+      "personagens": [
+        {
+          "id": "mae_brava",
+          "tipo": "mae",
+          "fromX": 0.15,
+          "toX": 0.34,
+          "fromY": 0.62,
+          "toY": 0.62,
+          "path": "walk",
+          "scale": 1.15,
+          "accessories": { "item_in_hand": "chinelo" },
+          "nametag": "Mãe_Chefe_Final"
+        },
+        {
+          "id": "menino_choque",
+          "tipo": "menino",
+          "x": 0.72,
+          "y": 0.62,
+          "scale": 1.12,
+          "state": "shock",
+          "flip": true,
+          "nametag": "Você"
+        }
+      ],
+      "destaque": { "PAUSA": "#FF5733", "ONLINE": "#FFD426", "LOUÇA!": "#5CE65C" }
+    },
+    {
+      "id": "cta_mae_vs_voce",
+      "voz": "menino",
+      "emocao": "animado",
+      "texto": "Sua mãe também acha que jogo online dá pra pausar? Comenta aí e se inscreve!",
+      "ambiente": "quarto_gamer",
+      "hud_badge": "COMENTA AÍ!",
+      "camera": { "zoom": "zoomIn", "transition": "whip" },
+      "sfx": [
+        { "name": "pix_ding", "at": 0.2, "volume": 0.55 },
+        { "name": "win", "at": 1.4, "volume": 0.5 }
+      ],
+      "personagens": [
+        {
+          "id": "menino_cta",
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.62,
+          "scale": 1.18,
+          "state": "celebrate",
+          "accessories": { "hat": "cap" },
+          "nametag": "PoxaRique!"
+        }
+      ],
+      "destaque": { "PAUSAR?": "#FFD426", "COMENTA": "#5CE65C", "INSCREVE!": "#FF5733" }
+    }
+  ]
+}

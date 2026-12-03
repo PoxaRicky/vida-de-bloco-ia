@@ -1,0 +1,167 @@
+{
+  "titulo": "Com a MÃE vs. Com o PAI quando o Celular tá em 1%! 🔋😱 #shorts",
+  "formato": "short",
+  "marca_dagua": "PoxaRique!",
+  "arquivo_saida": "capy_mae_vs_pai_1pct_poxarique.mp4",
+  "cenas": [
+    {
+      "id": "hook_1pct",
+      "voz": "menino",
+      "emocao": "panico",
+      "texto": "Com a mãe versus com o pai quando o celular tá em um por cento!",
+      "ambiente": "quarto_gamer",
+      "titulo_1": "MÃE VS PAI",
+      "titulo_2": "CELULAR EM 1%",
+      "titulo_3": "QUEM AJUDA?",
+      "hud_badge": "BATERIA 1%",
+      "camera": { "zoom": "punchZoom", "punchAt": 0.12, "shake": "medio" },
+      "sfx": [
+        { "name": "alarm", "at": 0.0, "volume": 0.45 },
+        { "name": "shock", "at": 0.9, "volume": 0.5 }
+      ],
+      "personagens": [
+        {
+          "id": "menino_1pct",
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.62,
+          "scale": 1.18,
+          "state": "shock",
+          "accessories": { "item_in_hand": "pix_phone" },
+          "nametag": "Sem_Bateria"
+        }
+      ],
+      "destaque": { "MÃE": "#FF5733", "PAI": "#38BDF8", "1%!": "#FFD426" }
+    },
+    {
+      "id": "pai_tranquilo",
+      "voz": "amigo",
+      "emocao": "acolhedor",
+      "texto": "Com o pai: toma aqui meu carregador turbo filho, pode jogar em paz!",
+      "ambiente": "quarto_gamer",
+      "hud_badge": "MODO PAI",
+      "camera": { "zoom": "zoomIn", "transition": "whip" },
+      "sfx": [
+        { "name": "whoosh", "at": 0.0, "volume": 0.45 },
+        { "name": "powerup", "at": 0.8, "volume": 0.55 }
+      ],
+      "personagens": [
+        {
+          "id": "pai_legal",
+          "tipo": "professor",
+          "x": 0.32,
+          "y": 0.62,
+          "scale": 1.12,
+          "state": "celebrate",
+          "shirtColor": "#2563EB",
+          "accessories": { "glasses": "cool" },
+          "nametag": "Pai_Tranquilo"
+        },
+        {
+          "id": "menino_feliz",
+          "tipo": "menino",
+          "x": 0.7,
+          "y": 0.62,
+          "scale": 1.1,
+          "state": "celebrate",
+          "flip": true,
+          "nametag": "Filho_Salvo"
+        }
+      ],
+      "destaque": { "PAI:": "#38BDF8", "TURBO": "#5CE65C", "PAZ!": "#FFD426" }
+    },
+    {
+      "id": "mae_chefe_final",
+      "voz": "mae",
+      "emocao": "bravo",
+      "texto": "Com a mãe: um por cento? Passa esse celular pra cá que já deu por hoje!",
+      "ambiente": "quarto_gamer",
+      "hud_badge": "MODO MÃE",
+      "camera": { "zoom": "punchZoom", "punchAt": 0.2, "shake": "intenso", "shakeAt": 0.3, "shakeDur": 1.0, "transition": "flash" },
+      "sfx": [
+        { "name": "vine_boom_lite", "at": 0.1, "volume": 0.6 },
+        { "name": "error_buzzer", "at": 1.1, "volume": 0.5 }
+      ],
+      "personagens": [
+        {
+          "id": "mae_boss",
+          "tipo": "mae",
+          "fromX": 0.18,
+          "toX": 0.36,
+          "fromY": 0.62,
+          "toY": 0.62,
+          "path": "run",
+          "scale": 1.16,
+          "accessories": { "item_in_hand": "chinelo" },
+          "nametag": "Mãe_Boss"
+        },
+        {
+          "id": "menino_medo",
+          "tipo": "menino",
+          "x": 0.72,
+          "y": 0.62,
+          "scale": 1.12,
+          "state": "shock",
+          "flip": true,
+          "nametag": "Socorro!"
+        }
+      ],
+      "destaque": { "MÃE:": "#FF5733", "CELULAR": "#FFD426", "HOJE!": "#38BDF8" }
+    },
+    {
+      "id": "fuga_tomada",
+      "voz": "menino",
+      "emocao": "animado",
+      "texto": "Você sai correndo pela casa inteira procurando uma tomada antes que desligue!",
+      "ambiente": "rua_cidade",
+      "hud_badge": "CORRE!",
+      "camera": { "zoom": "zoomIn", "followTarget": "menino_corre", "transition": "slide" },
+      "sfx": [
+        { "name": "whoosh", "at": 0.0, "volume": 0.5 },
+        { "name": "jump", "at": 0.7, "volume": 0.5 }
+      ],
+      "personagens": [
+        {
+          "id": "menino_corre",
+          "tipo": "menino",
+          "fromX": 0.15,
+          "toX": 0.82,
+          "fromY": 0.62,
+          "toY": 0.62,
+          "path": "run",
+          "scale": 1.14,
+          "goldenShoes": true,
+          "accessories": { "item_in_hand": "pix_phone" },
+          "nametag": "Modo_Flash"
+        }
+      ],
+      "destaque": { "CORRENDO": "#5CE65C", "TOMADA": "#FFD426", "DESLIGUE!": "#FF5733" }
+    },
+    {
+      "id": "cta_1pct",
+      "voz": "menino",
+      "emocao": "gancho",
+      "texto": "Na sua casa é assim também? Comenta pai ou mãe e se inscreve no canal!",
+      "ambiente": "quarto_gamer",
+      "hud_badge": "PAI OU MÃE?",
+      "camera": { "zoom": "zoomOut", "transition": "whip" },
+      "sfx": [
+        { "name": "pix_ding", "at": 0.3, "volume": 0.55 },
+        { "name": "win", "at": 1.5, "volume": 0.5 }
+      ],
+      "personagens": [
+        {
+          "id": "menino_fim",
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.62,
+          "scale": 1.18,
+          "state": "talk",
+          "accessories": { "hat": "cap" },
+          "nametag": "PoxaRique!"
+        }
+      ],
+      "destaque": { "PAI": "#38BDF8", "MÃE": "#FF5733", "INSCREVE": "#5CE65C" }
+    }
+  ]
+}

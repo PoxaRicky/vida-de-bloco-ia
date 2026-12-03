@@ -1,0 +1,170 @@
+{
+  "titulo": "Expectativa vs. Realidade na Escola no Roblox! 🏫😂 #shorts",
+  "formato": "short",
+  "marca_dagua": "PoxaRique!",
+  "arquivo_saida": "capy_escola_expectativa_poxarique.mp4",
+  "cenas": [
+    {
+      "id": "hook_escola",
+      "voz": "menino",
+      "emocao": "gancho",
+      "texto": "Expectativa versus realidade entrando na escola do Roblox!",
+      "ambiente": "escola_parkour",
+      "titulo_1": "EXPECTATIVA",
+      "titulo_2": "VS REALIDADE",
+      "titulo_3": "NA ESCOLA ROBLOX!",
+      "lousa_texto": "BEM-VINDO À ESCOLA!",
+      "hud_badge": "ESCOLA",
+      "camera": { "zoom": "punchZoom", "punchAt": 0.12, "shake": "leve" },
+      "sfx": [
+        { "name": "whoosh", "at": 0.0, "volume": 0.5 },
+        { "name": "pop", "at": 0.7, "volume": 0.55 }
+      ],
+      "personagens": [
+        {
+          "id": "menino_escola",
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.58,
+          "scale": 1.16,
+          "state": "talk",
+          "accessories": { "backpack": "#2563EB" },
+          "nametag": "Aluno_Novo"
+        }
+      ],
+      "destaque": { "EXPECTATIVA": "#5CE65C", "REALIDADE": "#FF5733", "ROBLOX!": "#FFD426" }
+    },
+    {
+      "id": "expectativa_pro",
+      "voz": "menino",
+      "emocao": "comemorando",
+      "texto": "Expectativa: entrar igual o pro player mais estiloso e popular da turma!",
+      "ambiente": "escola_parkour",
+      "lousa_texto": "PRO PLAYER CHEGOU!",
+      "hud_badge": "EXPECTATIVA",
+      "camera": { "zoom": "zoomIn", "followTarget": "pro_player", "transition": "whip" },
+      "sfx": [
+        { "name": "powerup", "at": 0.1, "volume": 0.55 },
+        { "name": "win", "at": 1.2, "volume": 0.5 }
+      ],
+      "personagens": [
+        {
+          "id": "pro_player",
+          "tipo": "menino",
+          "fromX": 0.22,
+          "toX": 0.68,
+          "fromY": 0.58,
+          "toY": 0.58,
+          "path": "walk",
+          "scale": 1.18,
+          "goldenShoes": true,
+          "accessories": { "crown": true, "glasses": "cool" },
+          "nametag": "Rei_Da_Escola"
+        }
+      ],
+      "destaque": { "PRO": "#FFD426", "ESTILOSO": "#5CE65C", "POPULAR": "#38BDF8" }
+    },
+    {
+      "id": "realidade_oof",
+      "voz": "menino",
+      "emocao": "panico",
+      "texto": "Realidade: tropeçar no primeiro degrau e dar OOF de cara no chão na frente de todo mundo!",
+      "ambiente": "escola_parkour",
+      "lousa_texto": "OOF! CAIU DE CARA!",
+      "hud_badge": "REALIDADE",
+      "camera": { "zoom": "punchZoom", "punchAt": 0.25, "shake": "intenso", "shakeAt": 0.4, "shakeDur": 1.0, "transition": "flash" },
+      "sfx": [
+        { "name": "error_buzzer", "at": 0.35, "volume": 0.55 },
+        { "name": "lava_burn", "at": 0.9, "volume": 0.45 }
+      ],
+      "personagens": [
+        {
+          "id": "noob_caindo",
+          "tipo": "menino",
+          "fromX": 0.35,
+          "toX": 0.42,
+          "fromY": 0.45,
+          "toY": 0.68,
+          "path": "fall",
+          "scale": 1.12,
+          "nametag": "Deu_OOF"
+        },
+        {
+          "id": "amigo_rindo",
+          "tipo": "amigo",
+          "x": 0.74,
+          "y": 0.58,
+          "scale": 1.08,
+          "state": "celebrate",
+          "flip": true,
+          "nametag": "Turma_Rindo"
+        }
+      ],
+      "destaque": { "REALIDADE:": "#FF5733", "OOF": "#FFD426", "CHÃO": "#38BDF8" }
+    },
+    {
+      "id": "professor_zero",
+      "voz": "professor",
+      "emocao": "bravo",
+      "texto": "E o professor ainda grita: zero na chamada por cair no corredor!",
+      "ambiente": "escola_parkour",
+      "lousa_texto": "NOTA: ZERO!",
+      "hud_badge": "ZERO NA CHAMADA",
+      "camera": { "zoom": "zoomIn", "shake": "medio", "shakeAt": 0.5, "transition": "slide" },
+      "sfx": [
+        { "name": "alarm", "at": 0.2, "volume": 0.45 },
+        { "name": "vine_boom_lite", "at": 0.8, "volume": 0.55 }
+      ],
+      "personagens": [
+        {
+          "id": "prof_bravo",
+          "tipo": "professor",
+          "x": 0.32,
+          "y": 0.58,
+          "scale": 1.15,
+          "state": "talk",
+          "accessories": { "glasses": "square", "megaphone": true },
+          "nametag": "Prof_Severo"
+        },
+        {
+          "id": "menino_triste",
+          "tipo": "menino",
+          "x": 0.72,
+          "y": 0.6,
+          "scale": 1.08,
+          "state": "shock",
+          "flip": true,
+          "nametag": "Aluno_Zero"
+        }
+      ],
+      "destaque": { "PROFESSOR": "#FFD426", "ZERO": "#FF5733", "CORREDOR!": "#38BDF8" }
+    },
+    {
+      "id": "cta_escola",
+      "voz": "menino",
+      "emocao": "animado",
+      "texto": "Você já passou vergonha assim na escola? Comenta e se inscreve no canal!",
+      "ambiente": "escola_parkour",
+      "lousa_texto": "SE INSCREVE!",
+      "hud_badge": "SE INSCREVE!",
+      "camera": { "zoom": "zoomOut", "transition": "whip" },
+      "sfx": [
+        { "name": "pix_ding", "at": 0.2, "volume": 0.55 },
+        { "name": "win", "at": 1.3, "volume": 0.5 }
+      ],
+      "personagens": [
+        {
+          "id": "menino_cta_escola",
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.58,
+          "scale": 1.18,
+          "state": "celebrate",
+          "accessories": { "hat": "cap" },
+          "nametag": "PoxaRique!"
+        }
+      ],
+      "destaque": { "VERGONHA": "#FF5733", "COMENTA": "#FFD426", "INSCREVE": "#5CE65C" }
+    }
+  ]
+}
