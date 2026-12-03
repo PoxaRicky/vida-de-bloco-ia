@@ -4,9 +4,17 @@ window.VB = window.VB || {};
 (function (VB) {
   const OUTLINE = "#1A1423";
 
-  function strokedText(ctx, text, x, y, size, fill, strokeW = 14) {
+  function strokedText(ctx, text, x, y, size, fill, strokeW = 14, maxW = null) {
     ctx.save();
-    ctx.font = `900 ${size}px 'Fredoka', 'Arial Black', sans-serif`;
+    let sz = size;
+    ctx.font = `900 ${sz}px 'Fredoka', 'Arial Black', sans-serif`;
+    if (maxW) {
+      const measured = ctx.measureText(text).width;
+      if (measured > maxW) {
+        sz = Math.max(20, Math.floor(sz * (maxW / measured)));
+        ctx.font = `900 ${sz}px 'Fredoka', 'Arial Black', sans-serif`;
+      }
+    }
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.lineJoin = "round";
@@ -581,13 +589,32 @@ window.VB = window.VB || {};
         const fade = Math.max(0, 1 - (t - 2.35) / 0.3);
         ctx.globalAlpha = fade;
       }
-      strokedText(ctx, l1, W / 2, H * 0.1, Math.round(64 * S), "#FFFFFF", 14);
-      strokedText(ctx, l2, W / 2, H * 0.17, Math.round(118 * S), c2, 18);
-      strokedText(ctx, l3, W / 2, H * 0.238, Math.round(50 * S), c3, 12);
+      const maxTitleW = W * 0.88;
+      const y1 = isL ? H * 0.1 : H * 0.138;
+      const y2 = isL ? H * 0.17 : H * 0.206;
+      const y3 = isL ? H * 0.238 : H * 0.268;
+      if (l1) strokedText(ctx, l1, W / 2, y1, Math.round(62 * S), "#FFFFFF", 14, maxTitleW);
+      if (l2) strokedText(ctx, l2, W / 2, y2, Math.round(108 * S), c2, 18, maxTitleW);
+      if (l3) strokedText(ctx, l3, W / 2, y3, Math.round(48 * S), c3, 12, maxTitleW);
       ctx.restore();
     }
 
-    if (envName === "hook_sunburst") {
+    if (envName === "starburst") {
+      const sb = typeof cena.starburst === "object" && cena.starburst ? cena.starburst : {};
+      drawSunburst(ctx, W, H, t, sb.c1 || "#F59E0B", sb.c2 || "#EA580C");
+      // Brilho radial central para destacar o personagem em close-up
+      const radG = ctx.createRadialGradient(W * 0.5, H * 0.55, 40, W * 0.5, H * 0.55, W * 0.72);
+      radG.addColorStop(0, "rgba(255, 251, 235, 0.38)");
+      radG.addColorStop(1, "rgba(255, 251, 235, 0)");
+      ctx.fillStyle = radG;
+      ctx.fillRect(0, 0, W, H);
+      if (Array.isArray(cena.personagens) && cena.personagens.length > 0) {
+        VB.renderSceneActors(ctx, W, H, cena.personagens, t, sceneDur, progress, S);
+      }
+      if (cena.titulo_1 || cena.titulo_2 || cena.titulo_3) {
+        drawTimedHookTitles(cena.titulo_1 || "", cena.titulo_2 || "", cena.titulo_3 || "");
+      }
+    } else if (envName === "hook_sunburst") {
       drawSunburst(ctx, W, H, t, "#8C65F7", "#7348E0");
       const z = (3.35 + Math.min(0.22, t * 0.1)) * S;
       VB.drawMom(ctx, {
@@ -2523,16 +2550,250 @@ window.VB = window.VB || {};
     }
 
     // Em presets antigos, também permite sobrepor/adicionar personagens móveis extras via JSON!
-    const isNewPreset = ["casa_vo", "escola_parkour", "padaria", "rua_cidade", "servidor_admin", "quarto_gamer"].includes(envName);
+    const isNewPreset = ["starburst", "casa_vo", "escola_parkour", "padaria", "rua_cidade", "servidor_admin", "quarto_gamer"].includes(envName);
     if (!isNewPreset && Array.isArray(cena.personagens_extras) && cena.personagens_extras.length > 0) {
       VB.renderSceneActors(ctx, W, H, cena.personagens_extras, t, sceneDur, progress, S);
     }
+
+    // Feixes de luz volumétricos (god_rays) para cenas dramáticas (ex.: Mãe modo ADMIN)
+    if (cena.god_rays) {
+      VB.drawGodRays(ctx, W, H, t, cena.god_rays);
+    }
+
+    // Mini loading spinners automáticos sobre personagens em estado lag_freeze
+    if (cena.loading_spinner && Array.isArray(cena.personagens)) {
+      cena.personagens.forEach((p) => {
+        if (String(p.expr || "").toLowerCase() === "lag_freeze") {
+          const px = p.x !== undefined ? (p.x <= 1 ? p.x * W : p.x) : W * 0.5;
+          const py = p.y !== undefined ? (p.y <= 1 ? p.y * H : p.y) : H * 0.65;
+          const sc = Number(p.scale || 1) * S;
+          VB.drawLoadingSpinner(ctx, px, py - 245 * sc, 28 * S, t, "#38BDF8");
+        }
+      });
+    }
+
+    // Títulos de gancho temporizados em presets novos (exceto starburst que já desenhou acima)
+    if (isNewPreset && envName !== "starburst" && (cena.titulo_1 || cena.titulo_2 || cena.titulo_3)) {
+      drawTimedHookTitles(cena.titulo_1 || "", cena.titulo_2 || "", cena.titulo_3 || "");
+    }
   };
 
-  // Overlay fixo de tela para HUD e Contador Pix (imune ao zoom/pan da câmera virtual!)
+  // VFX Nível Estúdio: God Rays volumétricos
+  VB.drawGodRays = function (ctx, W, H, t, cfg = true) {
+    const opt = typeof cfg === "object" && cfg ? cfg : {};
+    const ox = (opt.originX !== undefined ? opt.originX : 0.5) * W;
+    const oy = (opt.originY !== undefined ? opt.originY : -0.08) * H;
+    const baseColor = opt.color || "255, 232, 128";
+    const intensity = opt.intensity !== undefined ? opt.intensity : 0.34;
+    const beamCount = opt.count || 6;
+
+    ctx.save();
+    for (let i = 0; i < beamCount; i++) {
+      const frac = (i + 0.5) / beamCount - 0.5;
+      const sway = Math.sin(t * 1.4 + i * 1.1) * 0.035;
+      const angle = Math.PI * 0.5 + frac * 0.92 + sway;
+      const halfSpread = 0.065 + (i % 2) * 0.025;
+      const len = Math.hypot(W, H) * 1.15;
+      const x1 = ox + Math.cos(angle - halfSpread) * len;
+      const y1 = oy + Math.sin(angle - halfSpread) * len;
+      const x2 = ox + Math.cos(angle + halfSpread) * len;
+      const y2 = oy + Math.sin(angle + halfSpread) * len;
+
+      const grad = ctx.createLinearGradient(ox, oy, (x1 + x2) / 2, (y1 + y2) / 2);
+      const a0 = intensity * (0.82 + Math.sin(t * 3 + i) * 0.18);
+      grad.addColorStop(0, `rgba(${baseColor}, ${a0.toFixed(3)})`);
+      grad.addColorStop(0.55, `rgba(${baseColor}, ${(a0 * 0.35).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${baseColor}, 0)`);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(ox, oy);
+      ctx.lineTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  };
+
+  // VFX Nível Estúdio: Speed Lines radiais de impacto nas bordas
+  VB.drawSpeedLines = function (ctx, W, H, t, cfg = true) {
+    const opt = typeof cfg === "object" && cfg ? cfg : {};
+    const color = opt.color || "#FFFFFF";
+    const alpha = opt.alpha !== undefined ? opt.alpha : 0.72;
+    const count = opt.count || 32;
+    const cx = W * 0.5;
+    const cy = H * 0.48;
+    const maxR = Math.hypot(W, H) * 0.72;
+    const innerBase = Math.min(W, H) * (opt.innerRatio || 0.36);
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.fillStyle = color;
+    ctx.globalAlpha = alpha;
+    const jitterStep = Math.floor(t * 24);
+    for (let i = 0; i < count; i++) {
+      const a = (i * Math.PI * 2) / count + ((jitterStep * 7 + i * 13) % 11) * 0.004;
+      const innerR = innerBase * (0.86 + (((i * 19 + jitterStep * 5) % 10) / 10) * 0.32);
+      const halfAng = (0.016 + ((i % 3) * 0.006));
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * innerR, Math.sin(a) * innerR);
+      ctx.lineTo(Math.cos(a - halfAng) * maxR, Math.sin(a - halfAng) * maxR);
+      ctx.lineTo(Math.cos(a + halfAng) * maxR, Math.sin(a + halfAng) * maxR);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  };
+
+  // VFX Nível Estúdio: Loading Spinner giratório (buffering/lag)
+  VB.drawLoadingSpinner = function (ctx, x, y, r = 34, t = 0, color = "#FFFFFF") {
+    ctx.save();
+    ctx.translate(x, y);
+    const dots = 10;
+    const activeHead = (t * 10) % dots;
+    // Círculo escuro sutil de contraste atrás do spinner
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 1.38, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+    ctx.fill();
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = "#0E0B16";
+    ctx.stroke();
+
+    for (let i = 0; i < dots; i++) {
+      const a = (i * Math.PI * 2) / dots - Math.PI / 2;
+      const dist = (dots + activeHead - i) % dots;
+      const alpha = Math.max(0.18, 1 - dist / dots);
+      const dotR = Math.max(4, r * (0.14 + (1 - dist / dots) * 0.1));
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * r, Math.sin(a) * r, dotR, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.globalAlpha = alpha;
+      ctx.fill();
+    }
+    ctx.restore();
+  };
+
+  // UI Diegética Nível Estúdio: Card de Insert Central/Superior
+  VB.drawUiInsert = function (ctx, W, H, t, cfg) {
+    if (!cfg) return;
+    const isL = W > H;
+    const opt = typeof cfg === "string" ? { value: cfg } : cfg;
+    const pop = t < 0.18 ? 0.65 + (t / 0.18) * 0.42 : 1.0 + Math.sin(t * 7) * 0.018;
+    const cardW = isL ? 520 : 680;
+    const cardH = isL ? 116 : 138;
+    const cx = isL ? W * 0.5 : W * 0.48;
+    const cy = opt.y !== undefined ? opt.y * H : (isL ? H * 0.24 : H * 0.27);
+    const bg = opt.bg || "#0F172A";
+    const accent = opt.color || "#FACC15";
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(pop, pop);
+    VB.celBox(ctx, -cardW / 2, -cardH / 2, cardW, cardH, 24, bg, 6, 0.22);
+    // Faixa lateral de destaque
+    VB.celBox(ctx, -cardW / 2 + 12, -cardH / 2 + 14, 16, cardH - 28, 8, accent, 0, 0);
+
+    if (opt.label) {
+      strokedText(ctx, String(opt.label).toUpperCase(), 10, -24, isL ? 24 : 28, "#E2E8F0", 5, cardW - 76);
+      strokedText(ctx, String(opt.value || ""), 10, 22, isL ? 42 : 48, accent, 8, cardW - 76);
+    } else {
+      strokedText(ctx, String(opt.value || ""), 10, 2, isL ? 40 : 48, accent, 8, cardW - 76);
+    }
+    ctx.restore();
+  };
+
+  // UI Diegética Nível Estúdio: Card Mockado de Comentários para CTA
+  VB.drawCommentCard = function (ctx, W, H, t, cfg = true) {
+    const isL = W > H;
+    const opt = typeof cfg === "object" && cfg ? cfg : {};
+    const pop = t < 0.22 ? 0.72 + (t / 0.22) * 0.3 : 1.0 + Math.sin(t * 5) * 0.014;
+    const cardW = isL ? 560 : 760;
+    const cardH = isL ? 200 : 250;
+    const cx = isL ? W * 0.5 : W * 0.465;
+    const cy = isL ? H * 0.28 : H * 0.265;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(pop, pop);
+
+    // Cartão principal
+    VB.celBox(ctx, -cardW / 2, -cardH / 2, cardW, cardH, 26, "#FFFFFF", 6.5, 0.14);
+    // Header escuro "COMENTÁRIOS"
+    VB.celBox(ctx, -cardW / 2, -cardH / 2, cardW, 56, 22, "#1E1B4B", 6, 0);
+    strokedText(ctx, opt.title || "COMENTÁRIOS", 0, -cardH / 2 + 30, isL ? 24 : 28, "#FFD426", 5, cardW - 40);
+
+    // Avatar bloco à esquerda
+    const avX = -cardW / 2 + 32;
+    const avY = -cardH / 2 + 78;
+    VB.celBox(ctx, avX, avY, 64, 64, 14, "#38BDF8", 4.5, 0);
+    strokedText(ctx, "?", avX + 32, avY + 34, 34, "#FFFFFF", 4);
+
+    // Usuário e pergunta CTA
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.font = `800 ${isL ? 20 : 23}px 'Fredoka', 'Arial Black', sans-serif`;
+    ctx.fillStyle = "#64748B";
+    ctx.fillText(opt.user || "@VoceNosComentarios • agora", avX + 82, avY + 14);
+
+    // Quebra automática do prompt em até 2 linhas
+    const promptText = String(opt.prompt || "Comenta aqui o que você faria!");
+    ctx.font = `900 ${isL ? 25 : 29}px 'Fredoka', 'Arial Black', sans-serif`;
+    ctx.fillStyle = "#0F172A";
+    const maxTextW = cardW - 148;
+    const words = promptText.split(/\s+/);
+    const lines = [];
+    let cur = "";
+    for (const w of words) {
+      const test = cur ? `${cur} ${w}` : w;
+      if (ctx.measureText(test).width > maxTextW && cur) {
+        lines.push(cur);
+        cur = w;
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) lines.push(cur);
+    lines.slice(0, 2).forEach((ln, idx) => {
+      ctx.fillText(ln, avX + 82, avY + 48 + idx * 34);
+    });
+
+    // Barra inferior simulando input "Comentar..." + likes pulsando
+    const barY = cardH / 2 - 58;
+    VB.celBox(ctx, -cardW / 2 + 28, barY, cardW - 180, 42, 18, "#F1F5F9", 3.5, 0);
+    ctx.font = `700 ${isL ? 18 : 21}px 'Fredoka', sans-serif`;
+    ctx.fillStyle = "#475569";
+    ctx.fillText("Adicionar um comentário...", -cardW / 2 + 48, barY + 22);
+
+    const btnPulse = 1 + Math.sin(t * 10) * 0.05;
+    ctx.save();
+    ctx.translate(cardW / 2 - 84, barY + 21);
+    ctx.scale(btnPulse, btnPulse);
+    VB.celBox(ctx, -60, -21, 120, 42, 18, "#22C55E", 4, 0);
+    ctx.font = "900 20px 'Fredoka', 'Arial Black', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#0D0A14";
+    ctx.strokeText("ENVIAR", 0, 1);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText("ENVIAR", 0, 1);
+    ctx.restore();
+
+    ctx.restore();
+  };
+
+  // Overlay fixo de tela para HUD, VFX de borda, Inserts e Cards (imune ao zoom/pan da câmera virtual!)
   VB.renderScreenOverlays = function (ctx, W, H, cena = {}, t = 0, progress = 0) {
     const isL = W > H;
     const S = isL ? 0.68 : 0.92;
+
+    if (cena.speed_lines) {
+      VB.drawSpeedLines(ctx, W, H, t, cena.speed_lines);
+    }
+
     const badgeLabel = cena.hud_badge || cena.hud_dias;
     if (badgeLabel) {
       VB.drawHudBadge(ctx, W, badgeLabel, isL);
@@ -2541,11 +2802,55 @@ window.VB = window.VB || {};
       VB.drawPixCounter(ctx, W * 0.5, isL ? 86 : 155, t, progress, Number(cena.pix_valor), S);
     }
     if (cena.hud_roblox_status) {
-      const stW = isL ? 320 : 380;
+      const stW = isL ? 340 : 460;
       const stX = isL ? W - stW - 36 : (W - stW) / 2;
       const stY = isL ? 30 : 215;
-      VB.celBox(ctx, stX, stY, stW, 48, 14, "#0F172A", 4.5, 0.2);
-      strokedText(ctx, String(cena.hud_roblox_status), stX + stW / 2, stY + 32, isL ? 20 : 24, "#FACC15", 3.5);
+      VB.celBox(ctx, stX, stY, stW, 50, 14, "#0F172A", 4.5, 0.2);
+      strokedText(ctx, String(cena.hud_roblox_status), stX + stW / 2, stY + 27, isL ? 20 : 24, "#FACC15", 3.5, stW - 28);
+    }
+
+    if (cena.loading_spinner) {
+      const sp = typeof cena.loading_spinner === "object" && cena.loading_spinner ? cena.loading_spinner : {};
+      // HUD de conexão ruim piscando no topo seguro
+      if (sp.hud !== false) {
+        const hudW = isL ? 470 : 620;
+        const hudX = isL ? (W - hudW) / 2 : (W - hudW) / 2 - 12;
+        const hudY = isL ? 96 : 210;
+        const blinkRed = Math.floor(t * 5) % 2 === 0 ? "#EF4444" : "#991B1B";
+        VB.celBox(ctx, hudX, hudY, hudW, 56, 16, "#0F172A", 5, 0.2);
+        // Indicador de alerta piscante
+        ctx.beginPath();
+        ctx.arc(hudX + 34, hudY + 28, 12, 0, Math.PI * 2);
+        ctx.fillStyle = blinkRed;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.stroke();
+        strokedText(
+          ctx,
+          sp.text || "CONEXÃO RUIM • PING 9999ms",
+          hudX + hudW / 2 + 14,
+          hudY + 29,
+          isL ? 22 : 26,
+          "#FCA5A5",
+          4,
+          hudW - 74
+        );
+      }
+      // Spinner principal central ou em coordenada customizada
+      if (sp.center !== false) {
+        const sx = (sp.x !== undefined ? sp.x : 0.5) * W;
+        const sy = (sp.y !== undefined ? sp.y : 0.44) * H;
+        VB.drawLoadingSpinner(ctx, sx, sy, isL ? 36 : 46, t, sp.color || "#38BDF8");
+      }
+    }
+
+    if (cena.ui_insert) {
+      VB.drawUiInsert(ctx, W, H, t, cena.ui_insert);
+    }
+
+    if (cena.comment_card) {
+      VB.drawCommentCard(ctx, W, H, t, cena.comment_card);
     }
   };
 

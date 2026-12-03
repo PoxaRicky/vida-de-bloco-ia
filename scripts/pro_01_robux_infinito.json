@@ -1,0 +1,194 @@
+{
+  "titulo": "E Se Você Acordasse com ROBUX INFINITO na Vida Real? 🤑🔥 #shorts",
+  "formato": "short",
+  "marca_dagua": "PoxaRique!",
+  "arquivo_saida": "pro_01_robux_infinito_poxarique.mp4",
+  "cenas": [
+    {
+      "id": 1,
+      "ambiente": "starburst",
+      "starburst": { "c1": "#22C55E", "c2": "#15803D" },
+      "titulo_1": "E SE VOCÊ ACORDASSE",
+      "titulo_2": "ROBUX INFINITO",
+      "titulo_3": "NA VIDA REAL?!",
+      "voz": "menino",
+      "emocao": "gancho",
+      "texto": "E se você acordasse hoje com Robux infinito na vida real?",
+      "destaque": { "ROBUX": "#4ADE80", "INFINITO": "#FFD426" },
+      "personagens": [
+        {
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.77,
+          "scale": 1.92,
+          "state": "celebrate",
+          "expr": "star_eyes",
+          "pose": "closeup",
+          "accessories": { "crown": true, "item_in_hand": "money" }
+        }
+      ],
+      "camera": { "zoom": "punchZoom", "punchAt": 0.15, "shake": "leve", "transition": "whip" },
+      "sfx": [{ "name": "powerup", "at": 0.08, "volume": 0.6 }, { "name": "cash_register", "at": 0.45, "volume": 0.55 }]
+    },
+    {
+      "id": 2,
+      "ambiente": "padaria",
+      "hud_badge": "CANTINA DA ESCOLA",
+      "ui_insert": { "label": "SALDO DISPONÍVEL", "value": "ROBUX: ∞", "color": "#4ADE80", "bg": "#064E3B" },
+      "voz": "menino",
+      "emocao": "animado",
+      "texto": "Primeiro passo: comprar a cantina inteira e liberar salgado grátis!",
+      "destaque": { "CANTINA": "#FFD426", "GRÁTIS": "#4ADE80" },
+      "personagens": [
+        {
+          "tipo": "menino",
+          "fromX": 0.22,
+          "toX": 0.62,
+          "fromY": 0.68,
+          "toY": 0.68,
+          "path": "walk",
+          "scale": 1.1,
+          "state": "talk",
+          "expr": "star_eyes",
+          "accessories": { "crown": true, "item_in_hand": "coxinha" }
+        },
+        {
+          "tipo": "padeiro",
+          "x": 0.8,
+          "y": 0.66,
+          "scale": 1.05,
+          "state": "shock",
+          "expr": "shocked_extreme",
+          "accessories": { "hat": "chef", "apron": true }
+        }
+      ],
+      "camera": { "zoom": "zoomIn", "followTarget": "menino", "shake": "none", "transition": "slide" },
+      "sfx": [{ "name": "cash_register", "at": 0.15, "volume": 0.6 }, { "name": "pix_ding", "at": 0.65, "volume": 0.55 }]
+    },
+    {
+      "id": 3,
+      "ambiente": "rua_cidade",
+      "hud_badge": "VIP LENDÁRIO",
+      "ui_insert": { "label": "COMPRA APROVADA", "value": "ÔNIBUS ESCOLAR DOURADO", "color": "#FACC15", "bg": "#1E1B4B" },
+      "voz": "menino",
+      "emocao": "comemorando",
+      "texto": "Depois eu compro um ônibus escolar dourado só pros meus amigos!",
+      "destaque": { "ÔNIBUS": "#FFD426", "DOURADO": "#FACC15" },
+      "personagens": [
+        {
+          "tipo": "menino",
+          "fromX": 0.2,
+          "toX": 0.78,
+          "fromY": 0.67,
+          "toY": 0.67,
+          "path": "run",
+          "scale": 1.08,
+          "state": "celebrate",
+          "expr": "happy",
+          "accessories": { "crown": true, "glasses": "cool", "item_in_hand": "money" }
+        }
+      ],
+      "camera": { "zoom": "zoomIn", "followTarget": "menino", "shake": "leve", "transition": "whip" },
+      "sfx": [{ "name": "whoosh", "at": 0.1, "volume": 0.5 }, { "name": "win", "at": 0.45, "volume": 0.5 }]
+    },
+    {
+      "id": 4,
+      "ambiente": "quarto_gamer",
+      "hud_badge": "ZEREI A VIDA",
+      "voz": "menino",
+      "emocao": "animado",
+      "texto": "Pronto, oficialmente zerei a vida. Ninguém me segura agora!",
+      "destaque": { "ZEREI": "#4ADE80", "NINGUÉM": "#FFD426" },
+      "personagens": [
+        {
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.75,
+          "scale": 1.95,
+          "state": "idle",
+          "expr": "side_eye",
+          "pose": "closeup",
+          "accessories": { "crown": true }
+        }
+      ],
+      "camera": { "zoom": "zoomIn", "shake": "none", "transition": "cut" },
+      "sfx": [{ "name": "pop", "at": 0.12, "volume": 0.55 }]
+    },
+    {
+      "id": 5,
+      "ambiente": "servidor_admin",
+      "hud_badge": "ALERTA DE CHEFE!",
+      "god_rays": { "color": "255, 80, 80", "intensity": 0.42 },
+      "speed_lines": { "color": "#FEF08A", "alpha": 0.65 },
+      "ui_insert": { "label": "MODO ADMIN ATIVADO", "value": "MÃE ENTROU NO SERVIDOR", "color": "#F87171", "bg": "#450A0A", "y": 0.195 },
+      "voz": "mae",
+      "emocao": "bravo",
+      "texto": "De onde saiu esse cartão?! Pode passar esses Robux pra cá agora!",
+      "destaque": { "CARTÃO": "#F87171", "AGORA": "#FFD426" },
+      "personagens": [
+        {
+          "tipo": "mae",
+          "x": 0.5,
+          "y": 0.76,
+          "scale": 1.92,
+          "state": "talk",
+          "expr": "sweat_rage",
+          "pose": "closeup",
+          "accessories": { "apron": true, "item_in_hand": "chinelo" }
+        }
+      ],
+      "camera": { "zoom": "punchZoom", "punchAt": 0.12, "shake": "intenso", "shakeAt": 0.1, "shakeDur": 0.8, "transition": "flash" },
+      "sfx": [{ "name": "vine_boom_lite", "at": 0.08, "volume": 0.7 }, { "name": "alarm", "at": 0.35, "volume": 0.45 }]
+    },
+    {
+      "id": 6,
+      "ambiente": "quarto_gamer",
+      "hud_badge": "CONTA CONFISCADA",
+      "speed_lines": { "color": "#FFFFFF", "alpha": 0.58 },
+      "voz": "menino",
+      "emocao": "panico",
+      "texto": "Não, mãe! Minha conta VIP não! Perdi tudo em cinco segundos!",
+      "destaque": { "PERDI": "#F87171", "TUDO": "#FFD426" },
+      "personagens": [
+        {
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.75,
+          "scale": 1.92,
+          "state": "panic",
+          "expr": "shocked_extreme",
+          "pose": "closeup"
+        }
+      ],
+      "camera": { "zoom": "zoomOut", "shake": "medio", "shakeAt": 0.1, "shakeDur": 0.7, "transition": "whip" },
+      "sfx": [{ "name": "error_buzzer", "at": 0.12, "volume": 0.65 }, { "name": "shock", "at": 0.4, "volume": 0.55 }]
+    },
+    {
+      "id": 7,
+      "ambiente": "starburst",
+      "starburst": { "c1": "#7C3AED", "c2": "#4C1D95" },
+      "comment_card": {
+        "title": "COMENTÁRIOS",
+        "user": "@VidadeBlocoBR • fixado",
+        "prompt": "O que VOCÊ comprava primeiro com Robux infinito? Comenta!"
+      },
+      "voz": "narrador",
+      "emocao": "animado",
+      "texto": "E você, o que comprava primeiro com Robux infinito? Comenta aí!",
+      "destaque": { "VOCÊ": "#FFD426", "COMENTA": "#4ADE80" },
+      "personagens": [
+        {
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.71,
+          "scale": 1.05,
+          "state": "celebrate",
+          "expr": "star_eyes",
+          "accessories": { "crown": true, "item_in_hand": "money" }
+        }
+      ],
+      "camera": { "zoom": "zoomIn", "shake": "none", "transition": "slide" },
+      "sfx": [{ "name": "pop", "at": 0.12, "volume": 0.55 }]
+    }
+  ]
+}

@@ -601,7 +601,13 @@ window.VB = window.VB || {};
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
 
-    const blinking = animSt && animSt.isBlinking && expr !== "shocked_extreme" && expr !== "star_eyes";
+    const blinking =
+      animSt &&
+      animSt.isBlinking &&
+      expr !== "shocked_extreme" &&
+      expr !== "star_eyes" &&
+      expr !== "lag_freeze" &&
+      expr !== "sweat_rage";
 
     // Olhos
     if (blinking) {
@@ -639,21 +645,127 @@ window.VB = window.VB || {};
       ctx.lineTo(16, -78);
       ctx.stroke();
     } else if (expr === "side_eye") {
+      // Olhos semicerrados voltados para o canto + sobrancelha arqueada maliciosa
       [-46, 46].forEach((ox) => {
+        ctx.save();
         ctx.beginPath();
-        ctx.ellipse(ox, -8, 26, 16, 0, 0, Math.PI * 2);
+        ctx.ellipse(ox, -6, 28, 17, 0, 0, Math.PI * 2);
         ctx.fillStyle = "#FFFFFF";
         ctx.fill();
+        ctx.clip();
+
+        // Pupila bem no canto direito
+        ctx.beginPath();
+        ctx.arc(ox + 13, -4, 9.5, 0, Math.PI * 2);
+        ctx.fillStyle = isMom ? "#0F766E" : OUTLINE;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(ox + 10, -7, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+
+        // Pálpebra superior maliciosa cobrindo parte do olho
+        ctx.fillStyle = "#F5C29B";
+        ctx.fillRect(ox - 32, -26, 64, 14);
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.ellipse(ox, -6, 28, 17, 0, 0, Math.PI * 2);
+        ctx.lineWidth = 5.5;
+        ctx.strokeStyle = OUTLINE;
+        ctx.stroke();
+
+        // Linha reta da pálpebra superior
+        ctx.beginPath();
+        ctx.moveTo(ox - 27, -12);
+        ctx.lineTo(ox + 27, -12);
         ctx.lineWidth = 5;
+        ctx.stroke();
+      });
+      // Sobrancelha esquerda abaixada, direita bem arqueada
+      ctx.lineWidth = 6.5;
+      ctx.strokeStyle = OUTLINE;
+      ctx.beginPath();
+      ctx.moveTo(-74, -26);
+      ctx.lineTo(-20, -22);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(20, -34);
+      ctx.quadraticCurveTo(48, -58, 76, -30);
+      ctx.stroke();
+    } else if (expr === "sweat_rage") {
+      // Olhos fechados em V (> <) furiosos + veia de raiva + gotas de suor na testa
+      const vib = Math.sin(t * 52) * 1.6;
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = OUTLINE;
+      // Olho esquerdo '>'
+      ctx.beginPath();
+      ctx.moveTo(-74, -24 + vib);
+      ctx.lineTo(-24, -6 + vib);
+      ctx.lineTo(-74, 10 + vib);
+      ctx.stroke();
+      // Olho direito '<'
+      ctx.beginPath();
+      ctx.moveTo(74, -24 - vib);
+      ctx.lineTo(24, -6 - vib);
+      ctx.lineTo(74, 10 - vib);
+      ctx.stroke();
+
+      // Sobrancelhas em V muito grossas
+      ctx.lineWidth = 8.5;
+      ctx.beginPath();
+      ctx.moveTo(-80, -48);
+      ctx.lineTo(-18, -22);
+      ctx.moveTo(80, -48);
+      ctx.lineTo(18, -22);
+      ctx.stroke();
+
+      // Veia de raiva vermelha pulsando na testa
+      const vPulse = 1 + Math.sin(t * 22) * 0.14;
+      ctx.save();
+      ctx.translate(78, -62);
+      ctx.scale(vPulse, vPulse);
+      ctx.strokeStyle = "#EF4444";
+      ctx.lineWidth = 5.5;
+      ctx.beginPath();
+      ctx.moveTo(-12, -10);
+      ctx.quadraticCurveTo(-4, -2, -12, 8);
+      ctx.moveTo(12, -10);
+      ctx.quadraticCurveTo(4, -2, 12, 8);
+      ctx.moveTo(-10, -14);
+      ctx.quadraticCurveTo(0, -6, 10, -14);
+      ctx.stroke();
+      ctx.restore();
+
+      // Gotas de suor animadas na testa
+      const sOff = (t * 28) % 18;
+      drawSweatDrop(ctx, -96, -54 + sOff * 0.6, 0.95);
+      drawSweatDrop(ctx, -112, -18 + sOff * 0.4, 0.8);
+      drawSweatDrop(ctx, 106, -24 + ((t * 24 + 9) % 16) * 0.5, 0.9);
+    } else if (expr === "lag_freeze") {
+      // Olhar fixo congelado (olhos arregalados estáticos, pupila pequena travada)
+      [-48, 48].forEach((ox) => {
+        ctx.beginPath();
+        ctx.ellipse(ox, -8, 30, 26, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+        ctx.lineWidth = 5.5;
+        ctx.strokeStyle = OUTLINE;
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(ox + 10, -8, 8, 0, Math.PI * 2);
+        ctx.arc(ox, -8, 6.5, 0, Math.PI * 2);
         ctx.fillStyle = OUTLINE;
         ctx.fill();
       });
-      drawSweatDrop(ctx, -108, -22, 1.0);
-      drawSweatDrop(ctx, 108, -16, 1.1);
+      // Sobrancelhas totalmente retas e congeladas
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(-74, -42);
+      ctx.lineTo(-22, -42);
+      ctx.moveTo(22, -42);
+      ctx.lineTo(74, -42);
+      ctx.stroke();
     } else if (expr === "happy" || expr === "star_eyes") {
       [-46, 46].forEach((ox) => {
         if (expr === "happy") {
@@ -662,23 +774,43 @@ window.VB = window.VB || {};
           ctx.arc(ox, -2, 22, Math.PI * 1.1, Math.PI * 1.9);
           ctx.stroke();
         } else {
+          // Estrelas amarelas brilhantes pulsantes de euforia
+          const starPulse = 1 + Math.sin(t * 14) * 0.09;
+          ctx.save();
+          ctx.translate(ox, -8);
+          ctx.scale(starPulse, starPulse);
+
+          // Halo luminoso atrás da estrela
           ctx.beginPath();
-          ctx.arc(ox, -8, 28, 0, Math.PI * 2);
-          ctx.fillStyle = "#FFFFFF";
+          ctx.arc(0, 0, 34, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 224, 51, 0.35)";
           ctx.fill();
-          ctx.lineWidth = 5;
-          ctx.stroke();
-          ctx.fillStyle = "#FFD426";
+
+          // Estrela amarela grande com contorno cartoon
+          ctx.fillStyle = "#FFE033";
           ctx.beginPath();
           for (let i = 0; i < 10; i++) {
-            const rad = i % 2 === 0 ? 18 : 8;
+            const rad = i % 2 === 0 ? 32 : 14;
             const ang = (i * Math.PI) / 5 - Math.PI / 2;
-            ctx[i === 0 ? "moveTo" : "lineTo"](ox + Math.cos(ang) * rad, -8 + Math.sin(ang) * rad);
+            ctx[i === 0 ? "moveTo" : "lineTo"](Math.cos(ang) * rad, Math.sin(ang) * rad);
           }
           ctx.closePath();
           ctx.fill();
-          ctx.lineWidth = 3;
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = OUTLINE;
           ctx.stroke();
+
+          // Brilho branco central
+          ctx.fillStyle = "#FFFBEB";
+          ctx.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const rad = i % 2 === 0 ? 12 : 5;
+            const ang = (i * Math.PI) / 5 - Math.PI / 2;
+            ctx[i === 0 ? "moveTo" : "lineTo"](Math.cos(ang) * rad, Math.sin(ang) * rad);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
         }
       });
     } else {
@@ -754,11 +886,67 @@ window.VB = window.VB || {};
       ctx.lineWidth = 6;
       ctx.strokeStyle = OUTLINE;
       ctx.stroke();
-    } else if (expr === "side_eye" && !speech.speaking) {
-      ctx.lineWidth = 6;
+    } else if (expr === "lag_freeze") {
+      // Boca reta totalmente congelada (imóvel mesmo durante fala)
+      ctx.lineWidth = 6.5;
+      ctx.strokeStyle = OUTLINE;
       ctx.beginPath();
-      ctx.moveTo(-24, 52);
-      ctx.lineTo(24, 52);
+      ctx.moveTo(-28, 52);
+      ctx.lineTo(28, 52);
+      ctx.stroke();
+    } else if (expr === "sweat_rage") {
+      // Dentes cerrados tremendo de raiva
+      const vib = Math.sin(t * 50) * 1.8;
+      ctx.save();
+      ctx.translate(vib, 0);
+      ctx.beginPath();
+      ctx.roundRect(-44, 38, 88, 36, 12);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.lineWidth = 5.5;
+      ctx.strokeStyle = OUTLINE;
+      ctx.stroke();
+
+      // Linha horizontal cerrando os dentes + divisórias verticais
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-42, 56);
+      ctx.lineTo(42, 56);
+      [-22, 0, 22].forEach((tx) => {
+        ctx.moveTo(tx, 39);
+        ctx.lineTo(tx, 73);
+      });
+      ctx.stroke();
+      ctx.restore();
+    } else if (expr === "side_eye" && !speech.speaking) {
+      // Meio sorriso malicioso (smirk assimétrico)
+      ctx.lineWidth = 6.5;
+      ctx.strokeStyle = OUTLINE;
+      ctx.beginPath();
+      ctx.moveTo(-22, 56);
+      ctx.quadraticCurveTo(10, 62, 34, 40);
+      ctx.stroke();
+    } else if (expr === "star_eyes") {
+      // Boca aberta de euforia (sempre sorridente e empolgada)
+      const mh = Math.max(36, 52 * (speech.speaking ? talkOpen : 0.95 + Math.sin(t * 10) * 0.08));
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(-46, 34, 92, mh, [12, 12, 42, 42]);
+      ctx.fillStyle = "#4A1525";
+      ctx.fill();
+      ctx.clip();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(-48, 32, 96, 14);
+      ctx.beginPath();
+      ctx.ellipse(0, 36 + mh, 32, 18, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#FF7597";
+      ctx.fill();
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.roundRect(-46, 34, 92, mh, [12, 12, 42, 42]);
+      ctx.lineWidth = 5.5;
+      ctx.strokeStyle = OUTLINE;
       ctx.stroke();
     } else if (expr === "oval_o") {
       ctx.beginPath();

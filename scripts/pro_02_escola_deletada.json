@@ -1,0 +1,199 @@
+{
+  "titulo": "E Se a ESCOLA Fosse DELETADA no Mundo do Roblox? 🏫🚨 #shorts",
+  "formato": "short",
+  "marca_dagua": "PoxaRique!",
+  "arquivo_saida": "pro_02_escola_deletada_poxarique.mp4",
+  "cenas": [
+    {
+      "id": 1,
+      "ambiente": "starburst",
+      "starburst": { "c1": "#EF4444", "c2": "#991B1B" },
+      "titulo_1": "E SE A ESCOLA FOSSE",
+      "titulo_2": "DELETADA",
+      "titulo_3": "NO MUNDO DO ROBLOX?!",
+      "voz": "menino",
+      "emocao": "gancho",
+      "texto": "E se a escola fosse deletada hoje no mundo do Roblox?",
+      "destaque": { "ESCOLA": "#FFD426", "DELETADA": "#F87171" },
+      "personagens": [
+        {
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.77,
+          "scale": 1.92,
+          "state": "shock",
+          "expr": "shocked_extreme",
+          "pose": "closeup",
+          "accessories": { "backpack": "#2563EB" }
+        }
+      ],
+      "camera": { "zoom": "punchZoom", "punchAt": 0.15, "shake": "medio", "transition": "whip" },
+      "sfx": [{ "name": "alarm", "at": 0.08, "volume": 0.55 }, { "name": "shock", "at": 0.4, "volume": 0.55 }]
+    },
+    {
+      "id": 2,
+      "ambiente": "escola_parkour",
+      "hud_badge": "ALERTA GLOBAL",
+      "ui_insert": { "label": "SISTEMA", "value": "ESCOLA DELETADA!", "color": "#F87171", "bg": "#1E1B4B" },
+      "voz": "narrador",
+      "emocao": "dramatico",
+      "texto": "O servidor bugou e o prédio da escola sumiu do mapa inteiro!",
+      "destaque": { "BUGOU": "#38BDF8", "SUMIU": "#F87171" },
+      "personagens": [
+        {
+          "tipo": "professor",
+          "x": 0.34,
+          "y": 0.67,
+          "scale": 1.05,
+          "state": "panic",
+          "expr": "shocked_extreme",
+          "accessories": { "glasses": "round", "item_in_hand": "ruler" }
+        },
+        {
+          "tipo": "menino",
+          "x": 0.68,
+          "y": 0.68,
+          "scale": 1.08,
+          "state": "celebrate",
+          "expr": "star_eyes",
+          "accessories": { "backpack": "#2563EB" }
+        }
+      ],
+      "camera": { "zoom": "zoomOut", "shake": "medio", "shakeAt": 0.1, "shakeDur": 0.6, "transition": "flash" },
+      "sfx": [{ "name": "vine_boom_lite", "at": 0.1, "volume": 0.65 }, { "name": "whoosh", "at": 0.45, "volume": 0.5 }]
+    },
+    {
+      "id": 3,
+      "ambiente": "rua_cidade",
+      "hud_badge": "FÉRIAS ETERNAS!",
+      "voz": "menino",
+      "emocao": "comemorando",
+      "texto": "Sem prova, sem lição de casa e sem acordar cedo! A turma pirou!",
+      "destaque": { "SEM PROVA": "#4ADE80", "PIROU": "#FFD426" },
+      "personagens": [
+        {
+          "tipo": "menino",
+          "fromX": 0.2,
+          "toX": 0.6,
+          "fromY": 0.67,
+          "toY": 0.67,
+          "path": "jump_platforms",
+          "hops": 2,
+          "scale": 1.08,
+          "state": "celebrate",
+          "expr": "star_eyes",
+          "accessories": { "hat": "cap" }
+        },
+        {
+          "tipo": "amigo",
+          "x": 0.78,
+          "y": 0.68,
+          "scale": 1.04,
+          "state": "celebrate",
+          "expr": "star_eyes"
+        }
+      ],
+      "camera": { "zoom": "zoomIn", "followTarget": "menino", "shake": "none", "transition": "slide" },
+      "sfx": [{ "name": "win", "at": 0.1, "volume": 0.55 }, { "name": "jump", "at": 0.45, "volume": 0.5 }]
+    },
+    {
+      "id": 4,
+      "ambiente": "quarto_gamer",
+      "hud_badge": "MODO FÉRIAS",
+      "voz": "menino",
+      "emocao": "animado",
+      "texto": "Agora é só jogar no meu quarto gamer o dia inteiro tranquilo!",
+      "destaque": { "JOGAR": "#38BDF8", "DIA INTEIRO": "#FFD426" },
+      "personagens": [
+        {
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.75,
+          "scale": 1.95,
+          "state": "idle",
+          "expr": "side_eye",
+          "pose": "closeup",
+          "accessories": { "headphones": true }
+        }
+      ],
+      "camera": { "zoom": "zoomIn", "shake": "none", "transition": "cut" },
+      "sfx": [{ "name": "powerup", "at": 0.15, "volume": 0.55 }]
+    },
+    {
+      "id": 5,
+      "ambiente": "quarto_gamer",
+      "hud_badge": "PLOT TWIST!",
+      "god_rays": { "color": "255, 215, 70", "intensity": 0.45 },
+      "speed_lines": { "color": "#FCA5A5", "alpha": 0.65 },
+      "ui_insert": { "label": "MÃE MODO ADMIN", "value": "AULA EM CASA + CHINELO", "color": "#FFD426", "bg": "#7F1D1D", "y": 0.195 },
+      "voz": "mae",
+      "emocao": "bravo",
+      "texto": "Achou que escapou? Ativei o modo aula em casa com chinelo mítico!",
+      "destaque": { "AULA EM CASA": "#FFD426", "CHINELO": "#F87171" },
+      "personagens": [
+        {
+          "tipo": "mae",
+          "x": 0.5,
+          "y": 0.76,
+          "scale": 1.92,
+          "state": "talk",
+          "expr": "sweat_rage",
+          "pose": "closeup",
+          "accessories": { "apron": true, "item_in_hand": "chinelo" }
+        }
+      ],
+      "camera": { "zoom": "punchZoom", "punchAt": 0.12, "shake": "intenso", "shakeAt": 0.1, "shakeDur": 0.8, "transition": "flash" },
+      "sfx": [{ "name": "vine_boom_lite", "at": 0.08, "volume": 0.7 }, { "name": "alarm", "at": 0.35, "volume": 0.45 }]
+    },
+    {
+      "id": 6,
+      "ambiente": "quarto_gamer",
+      "hud_badge": "VOLTA ESCOLA!",
+      "speed_lines": { "color": "#FFFFFF", "alpha": 0.55 },
+      "voz": "menino",
+      "emocao": "panico",
+      "texto": "Socorro! Volta escola, por favor! A aula da mãe é modo difícil!",
+      "destaque": { "VOLTA ESCOLA": "#38BDF8", "MODO DIFÍCIL": "#F87171" },
+      "personagens": [
+        {
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.75,
+          "scale": 1.92,
+          "state": "panic",
+          "expr": "shocked_extreme",
+          "pose": "closeup"
+        }
+      ],
+      "camera": { "zoom": "zoomOut", "shake": "medio", "shakeAt": 0.1, "shakeDur": 0.65, "transition": "whip" },
+      "sfx": [{ "name": "error_buzzer", "at": 0.1, "volume": 0.6 }]
+    },
+    {
+      "id": 7,
+      "ambiente": "starburst",
+      "starburst": { "c1": "#2563EB", "c2": "#1E1B4B" },
+      "comment_card": {
+        "title": "COMENTÁRIOS",
+        "user": "@VidadeBlocoBR • fixado",
+        "prompt": "Você ia gostar ou sentir falta da escola? Comenta SIM ou NÃO!"
+      },
+      "voz": "narrador",
+      "emocao": "animado",
+      "texto": "Você ia gostar ou sentir falta da escola? Comenta sim ou não!",
+      "destaque": { "SIM": "#4ADE80", "NÃO": "#F87171" },
+      "personagens": [
+        {
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.71,
+          "scale": 1.05,
+          "state": "talk",
+          "expr": "happy",
+          "accessories": { "backpack": "#2563EB" }
+        }
+      ],
+      "camera": { "zoom": "zoomIn", "shake": "none", "transition": "slide" },
+      "sfx": [{ "name": "pop", "at": 0.12, "volume": 0.55 }]
+    }
+  ]
+}

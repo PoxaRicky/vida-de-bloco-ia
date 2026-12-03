@@ -1,0 +1,210 @@
+{
+  "titulo": "E Se o TEMPO CONGELASSE Igual LAG do Roblox? ⏱️🥶 #shorts",
+  "formato": "short",
+  "marca_dagua": "PoxaRique!",
+  "arquivo_saida": "pro_03_tempo_congelado_poxarique.mp4",
+  "cenas": [
+    {
+      "id": 1,
+      "ambiente": "starburst",
+      "starburst": { "c1": "#0284C7", "c2": "#0F172A" },
+      "titulo_1": "E SE O TEMPO",
+      "titulo_2": "CONGELASSE",
+      "titulo_3": "IGUAL LAG DO ROBLOX?!",
+      "loading_spinner": { "hud": false, "center": true, "x": 0.8, "y": 0.43, "color": "#38BDF8" },
+      "voz": "menino",
+      "emocao": "gancho",
+      "texto": "E se o tempo congelasse de repente igual lag do Roblox?",
+      "destaque": { "CONGELASSE": "#38BDF8", "LAG": "#FFD426" },
+      "personagens": [
+        {
+          "tipo": "menino",
+          "x": 0.46,
+          "y": 0.77,
+          "scale": 1.92,
+          "state": "idle",
+          "expr": "lag_freeze",
+          "pose": "closeup"
+        }
+      ],
+      "camera": { "zoom": "punchZoom", "punchAt": 0.15, "shake": "leve", "transition": "whip" },
+      "sfx": [{ "name": "error_buzzer", "at": 0.1, "volume": 0.6 }, { "name": "shock", "at": 0.4, "volume": 0.5 }]
+    },
+    {
+      "id": 2,
+      "ambiente": "rua_cidade",
+      "hud_badge": "SERVIDOR TRAVOU",
+      "loading_spinner": { "hud": true, "center": false, "text": "CONEXÃO RUIM • PING 9999ms" },
+      "voz": "menino",
+      "emocao": "dramatico",
+      "texto": "Olha isso! Todo mundo na rua travou em nove mil de ping!",
+      "destaque": { "TRAVOU": "#38BDF8", "PING": "#F87171" },
+      "personagens": [
+        {
+          "tipo": "amigo",
+          "x": 0.25,
+          "y": 0.67,
+          "scale": 1.02,
+          "state": "idle",
+          "expr": "lag_freeze"
+        },
+        {
+          "tipo": "professor",
+          "x": 0.76,
+          "y": 0.66,
+          "scale": 1.04,
+          "state": "idle",
+          "expr": "lag_freeze",
+          "accessories": { "glasses": "round" }
+        },
+        {
+          "tipo": "menino",
+          "fromX": 0.42,
+          "toX": 0.56,
+          "fromY": 0.68,
+          "toY": 0.68,
+          "path": "walk",
+          "scale": 1.08,
+          "state": "walk",
+          "expr": "happy"
+        }
+      ],
+      "camera": { "zoom": "zoomIn", "shake": "none", "transition": "slide" },
+      "sfx": [{ "name": "whoosh", "at": 0.12, "volume": 0.5 }]
+    },
+    {
+      "id": 3,
+      "ambiente": "padaria",
+      "hud_badge": "MODO INVISÍVEL",
+      "loading_spinner": { "hud": true, "center": false, "text": "TEMPO CONGELADO • 9999ms" },
+      "voz": "menino",
+      "emocao": "animado",
+      "texto": "Só eu consigo me mexer! Hora de pegar o bolo quadrado sem fila!",
+      "destaque": { "SÓ EU": "#4ADE80", "BOLO": "#FFD426" },
+      "personagens": [
+        {
+          "tipo": "menino",
+          "fromX": 0.24,
+          "toX": 0.58,
+          "fromY": 0.68,
+          "toY": 0.68,
+          "path": "walk",
+          "scale": 1.1,
+          "state": "walk",
+          "expr": "side_eye",
+          "accessories": { "item_in_hand": "coxinha" }
+        },
+        {
+          "tipo": "padeiro",
+          "x": 0.8,
+          "y": 0.66,
+          "scale": 1.04,
+          "state": "idle",
+          "expr": "lag_freeze",
+          "accessories": { "hat": "chef", "apron": true }
+        }
+      ],
+      "camera": { "zoom": "zoomIn", "followTarget": "menino", "shake": "none", "transition": "whip" },
+      "sfx": [{ "name": "pop", "at": 0.15, "volume": 0.55 }, { "name": "powerup", "at": 0.55, "volume": 0.5 }]
+    },
+    {
+      "id": 4,
+      "ambiente": "quarto_gamer",
+      "hud_badge": "PLANO PERFEITO",
+      "voz": "menino",
+      "emocao": "animado",
+      "texto": "Peguei o controle e o lanche escondido. Ninguém vai perceber nada!",
+      "destaque": { "CONTROLE": "#38BDF8", "NINGUÉM": "#FFD426" },
+      "personagens": [
+        {
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.75,
+          "scale": 1.95,
+          "state": "idle",
+          "expr": "side_eye",
+          "pose": "closeup",
+          "accessories": { "item_in_hand": "tablet" }
+        }
+      ],
+      "camera": { "zoom": "zoomIn", "shake": "none", "transition": "cut" },
+      "sfx": [{ "name": "pix_ding", "at": 0.18, "volume": 0.55 }]
+    },
+    {
+      "id": 5,
+      "ambiente": "quarto_gamer",
+      "hud_badge": "PING VOLTOU!",
+      "god_rays": { "color": "255, 90, 90", "intensity": 0.44 },
+      "speed_lines": { "color": "#FEF08A", "alpha": 0.68 },
+      "ui_insert": { "label": "CONEXÃO RESTAURADA", "value": "PING: 1ms • MÃE FURIOSA!", "color": "#F87171", "bg": "#450A0A", "y": 0.195 },
+      "voz": "mae",
+      "emocao": "bravo",
+      "texto": "O lag acabou! Te peguei no flagra com meu bolo na mão!",
+      "destaque": { "LAG ACABOU": "#4ADE80", "FLAGRA": "#F87171" },
+      "personagens": [
+        {
+          "tipo": "mae",
+          "x": 0.5,
+          "y": 0.76,
+          "scale": 1.92,
+          "state": "talk",
+          "expr": "sweat_rage",
+          "pose": "closeup",
+          "accessories": { "apron": true, "item_in_hand": "chinelo" }
+        }
+      ],
+      "camera": { "zoom": "punchZoom", "punchAt": 0.12, "shake": "intenso", "shakeAt": 0.1, "shakeDur": 0.8, "transition": "flash" },
+      "sfx": [{ "name": "vine_boom_lite", "at": 0.08, "volume": 0.7 }, { "name": "alarm", "at": 0.35, "volume": 0.45 }]
+    },
+    {
+      "id": 6,
+      "ambiente": "quarto_gamer",
+      "hud_badge": "GAME OVER!",
+      "speed_lines": { "color": "#FFFFFF", "alpha": 0.6 },
+      "voz": "menino",
+      "emocao": "panico",
+      "texto": "Cadê o lag quando eu preciso dele?! Corre que a mãe descongelou!",
+      "destaque": { "CORRE": "#FFD426", "DESCONGELOU": "#F87171" },
+      "personagens": [
+        {
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.75,
+          "scale": 1.92,
+          "state": "panic",
+          "expr": "shocked_extreme",
+          "pose": "closeup"
+        }
+      ],
+      "camera": { "zoom": "zoomOut", "shake": "medio", "shakeAt": 0.1, "shakeDur": 0.65, "transition": "whip" },
+      "sfx": [{ "name": "error_buzzer", "at": 0.1, "volume": 0.6 }, { "name": "whoosh", "at": 0.45, "volume": 0.55 }]
+    },
+    {
+      "id": 7,
+      "ambiente": "starburst",
+      "starburst": { "c1": "#0EA5E9", "c2": "#1E1B4B" },
+      "comment_card": {
+        "title": "COMENTÁRIOS",
+        "user": "@VidadeBlocoBR • fixado",
+        "prompt": "O que você faria se o tempo congelasse por 1 hora? Comenta!"
+      },
+      "voz": "narrador",
+      "emocao": "animado",
+      "texto": "O que você faria se o tempo congelasse por uma hora? Comenta!",
+      "destaque": { "1 HORA": "#38BDF8", "COMENTA": "#4ADE80" },
+      "personagens": [
+        {
+          "tipo": "menino",
+          "x": 0.5,
+          "y": 0.71,
+          "scale": 1.05,
+          "state": "celebrate",
+          "expr": "happy",
+          "accessories": { "headphones": true }
+        }
+      ],
+      "camera": { "zoom": "zoomIn", "shake": "none", "transition": "slide" },
+      "sfx": [{ "name": "pop", "at": 0.12, "volume": 0.55 }]
+    }
+  ]
+}
